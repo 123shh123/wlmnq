@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中物理实验室</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --bg-primary: #f0f7ff;
+            --bg-secondary: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #0f172a;
+            --text-mid: #334155;
+            --text-light: #64748b;
+            --blue-deep: #1e40af;
+            --blue-hover: #1d4ed8;
+            --blue-light: #93c5fd;
+            --blue-accent: #0ea5e9;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.05);
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.3s ease;
+            --max-width: 1440px;
+            --nav-height: 64.8px;
+            --green-bg: #f0fdf4;
+            --yellow-bg: #fffbeb;
+            --pink-bg: #fef2f2;
+            --blue-bg: #eff6ff;
+            --amber-bg: #fef3c7;
+            --mechanics-page-bg: #f2f8f8;
+            --electricity-page-bg: #fef5f5;
+            --optics-page-bg: #fffcf0;
+            --settings-page-bg: #f8f7fa;
+            --about-page-bg: #f5f8f5;
+            --formula-mechanics-bg: #eff6ff;
+            --formula-mechanics-border: #3b82f6;
+            --formula-mechanics-title: #1e3a8a;
+            --formula-electricity-bg: #fef2f2;
+            --formula-electricity-border: #ef4444;
+            --formula-electricity-title: #991b1b;
+            --formula-optics-bg: #fffbeb;
+            --formula-optics-border: #f59e0b;
+            --formula-optics-title: #92400e;
+            --hero-gradient: linear-gradient(180deg, #f0f7ff 0%, #e0edff 100%);
+            --about-gradient: linear-gradient(180deg, #e0f0ff 0%, #ffffff 100%);
+            --nav-bg: transparent;
+            --nav-border: rgba(255, 255, 255, 0.25);
+            --nav-text: #1e293b;
+            --nav-active-bg: rgba(30, 64, 175, 0.12);
+            --nav-active-text: #1e40af;
+            --nav-active-border: rgba(30, 64, 175, 0.2);
+            --nav-hover-bg: rgba(30, 64, 175, 0.08);
+            --nav-hover-text: #0f172a;
+            --footer-bg: transparent;
+            --footer-text: #64748b;
+            --footer-border: #e2e8f0;
+            --btn-outline-bg: #ffffff;
+            --btn-outline-text: #1e40af;
+            --btn-outline-border: #1e40af;
+            --btn-outline-hover-bg: #f1f5f9;
+            --btn-gray-bg: #e2e8f0;
+            --btn-gray-text: #334155;
+            --btn-gray-border: #cbd5e1;
+            --btn-gray-hover-bg: #cbd5e1;
+            --exp-top-bar-bg: #ffffff;
+            --exp-top-bar-border: #e2e8f0;
+            --exp-left-panel-bg: #ffffff;
+            --sim-canvas-bg: #fafafa;
+            --sim-canvas-grid: rgba(0, 0, 0, 0.04);
+            --sim-canvas-axis: rgba(0, 0, 0, 0.15);
+            --param-slider-bg: #f8fafc;
+            --param-slider-label: #475569;
+            --data-mini-card-bg: #f8fafc;
+            --data-table-th-bg: #f1f5f9;
+            --tip-box-bg: #eff6ff;
+            --tip-box-text: #334155;
+            --conclusion-box-bg: #f0fdf4;
+            --conclusion-box-text: #166534;
+            --conclusion-box-border: #22c55e;
+            --modal-bg: #ffffff;
+            --modal-text: #0f172a;
+            --modal-desc: #64748b;
+            --setting-row-border: #f1f5f9;
+            --radio-option-bg: #fff;
+            --radio-option-border: #e2e8f0;
+            --toggle-off-bg: #cbd5e1;
+            --toggle-on-bg: #1e40af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background var(--transition-smooth), color var(--transition-smooth), filter var(--transition-smooth);
+        }
+
+        body.dark-mode {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-white: #1e293b;
+            --text-dark: #f1f5f9;
+            --text-mid: #e2e8f0;
+            --text-light: #94a3b8;
+            --blue-deep: #60a5fa;
+            --blue-hover: #3b82f6;
+            --blue-light: #1e40af;
+            --blue-accent: #60a5fa;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
+            --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.25);
+            --mechanics-page-bg: #0f172a;
+            --electricity-page-bg: #0f172a;
+            --optics-page-bg: #0f172a;
+            --settings-page-bg: #0f172a;
+            --about-page-bg: #0f172a;
+            --green-bg: #1a2e1a;
+            --yellow-bg: #2e2e1a;
+            --pink-bg: #2e1a1a;
+            --blue-bg: #1a2a3a;
+            --amber-bg: #2e2a1a;
+            --formula-mechanics-bg: #1a2a3a;
+            --formula-mechanics-border: #60a5fa;
+            --formula-mechanics-title: #bee3f8;
+            --formula-electricity-bg: #2a1e1e;
+            --formula-electricity-border: #f87171;
+            --formula-electricity-title: #fecaca;
+            --formula-optics-bg: #2a2a1e;
+            --formula-optics-border: #fbbf24;
+            --formula-optics-title: #fef3c7;
+            --hero-gradient: linear-gradient(180deg, #0f172a 0%, #1a1f35 100%);
+            --about-gradient: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            --nav-bg: rgba(15, 23, 42, 0.75);
+            --nav-border: rgba(255, 255, 255, 0.12);
+            --nav-text: #e2e8f0;
+            --nav-active-bg: rgba(96, 165, 250, 0.18);
+            --nav-active-text: #bee3f8;
+            --nav-active-border: rgba(96, 165, 250, 0.35);
+            --nav-hover-bg: rgba(148, 163, 184, 0.1);
+            --nav-hover-text: #f1f5f9;
+            --footer-bg: #0f172a;
+            --footer-text: #94a3b8;
+            --footer-border: #334155;
+            --btn-outline-bg: transparent;
+            --btn-outline-text: #60a5fa;
+            --btn-outline-border: #60a5fa;
+            --btn-outline-hover-bg: rgba(96, 165, 250, 0.1);
+            --btn-gray-bg: #334155;
+            --btn-gray-text: #e2e8f0;
+            --btn-gray-border: #475569;
+            --btn-gray-hover-bg: #475569;
+            --exp-top-bar-bg: #1e293b;
+            --exp-top-bar-border: #334155;
+            --exp-left-panel-bg: #1e293b;
+            --sim-canvas-bg: #0f172a;
+            --sim-canvas-grid: rgba(255, 255, 255, 0.05);
+            --sim-canvas-axis: rgba(255, 255, 255, 0.18);
+            --param-slider-bg: #334155;
+            --param-slider-label: #cbd5e1;
+            --data-mini-card-bg: #334155;
+            --data-table-th-bg: #334155;
+            --tip-box-bg: #1a3a5c;
+            --tip-box-text: #bee3f8;
+            --conclusion-box-bg: #1a3a2a;
+            --conclusion-box-text: #a7f3d0;
+            --conclusion-box-border: #4ade80;
+            --modal-bg: #1e293b;
+            --modal-text: #f1f5f9;
+            --modal-desc: #94a3b8;
+            --setting-row-border: #334155;
+            --radio-option-bg: #334155;
+            --radio-option-border: #475569;
+            --toggle-off-bg: #475569;
+            --toggle-on-bg: #3b82f6;
+        }
+
+        body.dark-mode .global-nav {
+            background: var(--nav-bg);
+            border-color: var(--nav-border);
+        }
+
+        body.dark-mode .nav-menu li a {
+            color: var(--nav-text);
+        }
+
+        body.dark-mode .nav-menu li a:hover {
+            color: var(--nav-hover-text);
+            background: var(--nav-hover-bg);
+        }
+
+        body.dark-mode .nav-menu li a.nav-active {
+            background: var(--nav-active-bg);
+            color: var(--nav-active-text);
+            border-color: var(--nav-active-border);
+            box-shadow: 0 2px 8px rgba(96, 165, 250, 0.2);
+        }
+
+        body.dark-mode .feature-card,
+        body.dark-mode .experiment-card,
+        body.dark-mode .formula-card,
+        body.dark-mode .settings-group,
+        body.dark-mode .right-panel-card,
+        body.dark-mode .hot-exp-card,
+        body.dark-mode .category-card,
+        body.dark-mode .theory-banner,
+        body.dark-mode .hero-section {
+            background: var(--bg-white) !important;
+            color: var(--text-mid);
+        }
+
+        body.dark-mode .feature-card .card-title,
+        body.dark-mode .experiment-card .exp-name,
+        body.dark-mode .hot-exp-card .hot-title,
+        body.dark-mode .right-panel-card h3,
+        body.dark-mode .settings-group h3,
+        body.dark-mode .category-card .cat-title {
+            color: var(--text-dark);
+        }
+
+        body.dark-mode .feature-card .card-desc,
+        body.dark-mode .experiment-card .exp-desc,
+        body.dark-mode .experiment-card .exp-meta,
+        body.dark-mode .hot-exp-card .hot-desc,
+        body.dark-mode .category-card .cat-subtitle {
+            color: var(--text-light);
+        }
+
+        body.dark-mode .site-footer,
+        body.dark-mode .about-footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            border-color: var(--footer-border);
+        }
+
+        body.dark-mode .btn {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .btn-outline {
+            border-color: var(--btn-outline-border);
+            color: var(--btn-outline-text);
+            background: var(--btn-outline-bg);
+        }
+
+        body.dark-mode .btn-outline:hover {
+            background: var(--btn-outline-hover-bg);
+        }
+
+        body.dark-mode .btn-gray {
+            background: var(--btn-gray-bg);
+            color: var(--btn-gray-text);
+            border-color: var(--btn-gray-border);
+        }
+
+        body.dark-mode .btn-gray:hover {
+            background: var(--btn-gray-hover-bg);
+        }
+
+        body.dark-mode .btn-primary {
+            background: #3b82f6;
+        }
+
+        body.dark-mode .btn-primary:hover {
+            background: #2563eb;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+        }
+
+        body.dark-mode .exp-top-bar {
+            background: var(--exp-top-bar-bg);
+            border-bottom: 1px solid var(--exp-top-bar-border);
+        }
+
+        body.dark-mode .exp-top-bar .back-btn {
+            background: #334155;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .exp-top-bar .back-btn:hover {
+            background: #475569;
+        }
+
+        body.dark-mode .exp-top-bar .exp-title-center {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .exp-top-bar .g-toggle-btn {
+            background: #1a2a3a;
+            border-color: #334155;
+            color: #93c5fd;
+        }
+
+        body.dark-mode .exp-top-bar .g-toggle-btn:hover {
+            background: #1e3a5f;
+        }
+
+        body.dark-mode .exp-left-panel {
+            background: var(--exp-left-panel-bg);
+        }
+
+        body.dark-mode .exp-operation-layout {
+            background: #0f172a;
+        }
+
+        body.dark-mode .sim-canvas {
+            background: var(--sim-canvas-bg);
+        }
+
+        body.dark-mode .param-slider-group {
+            background: var(--param-slider-bg);
+        }
+
+        body.dark-mode .param-slider-group label {
+            color: var(--param-slider-label);
+        }
+
+        body.dark-mode .param-slider-group label span.val {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .data-mini-card {
+            background: var(--data-mini-card-bg);
+        }
+
+        body.dark-mode .data-mini-card .val {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .data-mini-card .lbl {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .data-table-wrap th {
+            background: var(--data-table-th-bg);
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .data-table-wrap td {
+            color: #cbd5e1;
+            border-color: #475569;
+        }
+
+        body.dark-mode .tip-box {
+            background: var(--tip-box-bg);
+            color: var(--tip-box-text);
+        }
+
+        body.dark-mode .conclusion-box {
+            background: var(--conclusion-box-bg);
+            color: var(--conclusion-box-text);
+            border-left-color: var(--conclusion-box-border);
+        }
+
+        body.dark-mode .modal-overlay {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        body.dark-mode .modal-box {
+            background: var(--modal-bg);
+            color: var(--modal-text);
+        }
+
+        body.dark-mode .modal-box p {
+            color: var(--modal-desc);
+        }
+
+        body.dark-mode .settings-group h3 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .setting-label {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .setting-row {
+            border-bottom-color: var(--setting-row-border);
+        }
+
+        body.dark-mode .radio-option {
+            background: var(--radio-option-bg);
+            color: #e2e8f0;
+            border-color: var(--radio-option-border);
+        }
+
+        body.dark-mode .radio-option.selected {
+            background: #3b82f6;
+            color: #fff;
+            border-color: #60a5fa;
+        }
+
+        body.dark-mode .toggle-switch {
+            background: var(--toggle-off-bg);
+        }
+
+        body.dark-mode .toggle-switch.on {
+            background: var(--toggle-on-bg);
+        }
+
+        body.dark-mode .formula-card.formula-mechanics {
+            background: var(--formula-mechanics-bg) !important;
+            border-left-color: var(--formula-mechanics-border);
+        }
+
+        body.dark-mode .formula-card.formula-mechanics .formula-main {
+            color: var(--formula-mechanics-title);
+        }
+
+        body.dark-mode .formula-card.formula-electricity {
+            background: var(--formula-electricity-bg) !important;
+            border-left-color: var(--formula-electricity-border);
+        }
+
+        body.dark-mode .formula-card.formula-electricity .formula-main {
+            color: var(--formula-electricity-title);
+        }
+
+        body.dark-mode .formula-card.formula-optics {
+            background: var(--formula-optics-bg) !important;
+            border-left-color: var(--formula-optics-border);
+        }
+
+        body.dark-mode .formula-card.formula-optics .formula-main {
+            color: var(--formula-optics-title);
+        }
+
+        body.dark-mode .formula-card .formula-desc {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .contact-banner {
+            background: linear-gradient(135deg, #1e293b, #1a3a5c);
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .contact-banner h3 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .about-mission-card,
+        body.dark-mode .about-tech-card,
+        body.dark-mode .about-team-card {
+            background: var(--bg-white) !important;
+            color: var(--text-mid);
+        }
+
+        body.dark-mode .about-mission-card .card-title,
+        body.dark-mode .about-tech-card .card-title,
+        body.dark-mode .about-team-card .card-title {
+            color: var(--text-dark);
+        }
+
+        body.dark-mode .about-mission-card .card-desc,
+        body.dark-mode .about-tech-card .card-desc,
+        body.dark-mode .about-team-card .card-desc {
+            color: var(--text-light);
+        }
+
+        body.dark-mode .cat-mechanics {
+            background: #1a2a3a !important;
+        }
+
+        body.dark-mode .cat-mechanics .cat-title {
+            color: #bee3f8;
+        }
+
+        body.dark-mode .cat-electricity {
+            background: #2a1e1e !important;
+        }
+
+        body.dark-mode .cat-electricity .cat-title {
+            color: #fecaca;
+        }
+
+        body.dark-mode .cat-optics {
+            background: #2a2a1e !important;
+        }
+
+        body.dark-mode .cat-optics .cat-title {
+            color: #fef3c7;
+        }
+
+        body.dark-mode .category-card .cat-btn {
+            background: #334155;
+            color: #e2e8f0;
+            border-color: #475569;
+        }
+
+        body.dark-mode .category-card .cat-btn:hover {
+            background: #475569;
+        }
+
+        body.dark-mode .hot-projectile {
+            background: #1a2a3a !important;
+            border-left-color: #60a5fa;
+        }
+
+        body.dark-mode .hot-projectile .hot-title {
+            color: #bee3f8;
+        }
+
+        body.dark-mode .hot-projectile .hot-btn {
+            background: #3b82f6;
+        }
+
+        body.dark-mode .hot-projectile .hot-btn:hover {
+            background: #2563eb;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+        }
+
+        body.dark-mode .hot-freefall {
+            background: #1a2e1a !important;
+            border-left-color: #4ade80;
+        }
+
+        body.dark-mode .hot-freefall .hot-title {
+            color: #a7f3d0;
+        }
+
+        body.dark-mode .hot-freefall .hot-btn {
+            background: #22c55e;
+        }
+
+        body.dark-mode .hot-freefall .hot-btn:hover {
+            background: #16a34a;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+        }
+
+        body.dark-mode .hot-pendulum {
+            background: #1e1a2e !important;
+            border-left-color: #a78bfa;
+        }
+
+        body.dark-mode .hot-pendulum .hot-title {
+            color: #ddd6fe;
+        }
+
+        body.dark-mode .hot-pendulum .hot-btn {
+            background: #7c3aed;
+        }
+
+        body.dark-mode .hot-pendulum .hot-btn:hover {
+            background: #6d28d9;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+        }
+
+        body.dark-mode .theory-banner {
+            background: #1e293b !important;
+        }
+
+        body.dark-mode .theory-col h3 {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .theory-col p {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .page-header h1 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .page-header p {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .section-title {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .section-subtitle {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .formula-section .formula-section-title {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .formula-section .formula-section-subtitle {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .hero-title {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .hero-subtitle {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .exp-meta strong {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .exp-goals li {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .exp-goals li::before {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .difficulty-tag.diff-basic {
+            background: #1a3a2a;
+            color: #86efac;
+        }
+
+        body.dark-mode .difficulty-tag.diff-advanced {
+            background: #3a2a1a;
+            color: #fcd34d;
+        }
+
+        body.dark-mode .settings-group.settings-theme {
+            background: #1a2a3a !important;
+            border-left-color: #60a5fa;
+        }
+
+        body.dark-mode .settings-group.settings-interact {
+            background: #2a2a1a !important;
+            border-left-color: #fbbf24;
+        }
+
+        body.dark-mode .settings-group.settings-params {
+            background: #1a2e1a !important;
+            border-left-color: #4ade80;
+        }
+
+        body.dark-mode .settings-group.settings-reset {
+            background: #2e1a1a !important;
+            border-left-color: #f87171;
+        }
+
+        body.dark-mode .dark-banner {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .dark-banner h3 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .dark-banner .contact-info {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .about-footer a {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .about-hero h1 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .about-hero p {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .chart-container canvas {
+            filter: invert(0.05) brightness(1.05);
+        }
+
+        body.dark-mode .param-slider-group input[type="range"] {
+            background: #475569;
+        }
+
+        body.dark-mode .param-slider-group input[type="range"]::-webkit-slider-thumb {
+            background: #60a5fa;
+            border-color: #1e293b;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .data-table-wrap table {
+            border-color: #475569;
+        }
+
+        body.dark-mode .data-table-wrap th,
+        body.dark-mode .data-table-wrap td {
+            border-color: #475569;
+        }
+
+        body.dark-mode #expKnowledge {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .btn-start-exp {
+            background: #3b82f6;
+        }
+
+        body.dark-mode .btn-start-exp:hover {
+            background: #2563eb;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+        }
+
+        body.dark-mode .btn-danger {
+            background: #b91c1c;
+        }
+
+        body.dark-mode .btn-danger:hover {
+            background: #991b1b;
+        }
+
+        body.dark-mode #chkShowTrajectory {
+            accent-color: #60a5fa;
+        }
+
+        .global-nav {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1400px;
+            height: var(--nav-height);
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--nav-border);
+            border-radius: 24px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+            transition: all var(--transition-smooth);
+        }
+
+        .global-nav.hidden-nav {
+            transform: translate(-50%, -120%);
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            text-decoration: none;
+            flex-shrink: 0;
+            margin-right: 12px;
+        }
+
+        .nav-brand .brand-icon {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            transition: transform var(--transition-fast);
+        }
+
+        .nav-brand .brand-icon:hover {
+            transform: scale(1.06);
+        }
+
+        .nav-brand .brand-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .nav-brand .brand-text {
+            display: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 8px 14px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--nav-text);
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            letter-spacing: 0.3px;
+            background: transparent;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--nav-hover-text);
+            background: var(--nav-hover-bg);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .nav-menu li a.nav-active {
+            background: var(--nav-active-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            font-weight: 600;
+            color: var(--nav-active-text);
+            border: 1px solid var(--nav-active-border);
+            box-shadow: 0 2px 8px rgba(30, 64, 175, 0.1);
+        }
+
+        .nav-menu li a:active {
+            transform: scale(0.96);
+        }
+
+        .page-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: calc(var(--nav-height) + 36px) 24px 40px;
+            min-height: 100vh;
+            transition: opacity var(--transition-smooth);
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-container.no-nav-padding {
+            padding-top: 0;
+        }
+
+        .page {
+            display: none;
+            animation: fadeSlideIn 0.4s ease forwards;
+            min-height: 80vh;
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            transition: background var(--transition-smooth), color var(--transition-smooth);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        #page-index {
+            background: transparent;
+            padding: 0;
+        }
+
+        #page-mechanics {
+            background: var(--mechanics-page-bg);
+        }
+
+        #page-electricity {
+            background: var(--electricity-page-bg);
+        }
+
+        #page-optics {
+            background: var(--optics-page-bg);
+        }
+
+        #page-settings {
+            background: var(--settings-page-bg);
+        }
+
+        #page-about {
+            background: var(--about-gradient);
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 75vh;
+            padding: 40px 20px;
+            background: var(--hero-gradient);
+            border-radius: var(--radius-lg);
+            margin-bottom: 40px;
+            transition: background var(--transition-smooth);
+        }
+
+        .hero-icon {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .hero-title {
+            font-size: 57.6px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            transition: all var(--transition-fast);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #334155;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            transition: color var(--transition-smooth);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 48px;
+            padding: 0 28px;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            user-select: none;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--blue-deep);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+            box-shadow: 0 4px 16px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-outline {
+            background: var(--btn-outline-bg);
+            color: var(--btn-outline-text);
+            border: 2px solid var(--btn-outline-border);
+        }
+
+        .btn-outline:hover {
+            background: var(--btn-outline-hover-bg);
+        }
+
+        .btn-sm {
+            height: 40px;
+            padding: 0 18px;
+            font-size: 14px;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-gray {
+            background: var(--btn-gray-bg);
+            color: var(--btn-gray-text);
+            border: 1px solid var(--btn-gray-border);
+        }
+
+        .btn-gray:hover {
+            background: var(--btn-gray-hover-bg);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+            color: #0f172a;
+            transition: color var(--transition-smooth);
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 32px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: color var(--transition-smooth);
+        }
+
+        .card-grid {
+            display: grid;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .card-grid.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .card-grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .card-grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 1100px) {
+            .card-grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .card-grid.cols-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .card-grid.cols-4,
+            .card-grid.cols-3,
+            .card-grid.cols-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 40px;
+            }
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            .nav-menu li a {
+                font-size: 13px;
+                padding: 6px 10px;
+            }
+            .global-nav {
+                padding: 0 12px;
+                width: calc(100% - 20px);
+            }
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.5s ease;
+            cursor: default;
+            position: relative;
+            top: 0;
+        }
+
+        .feature-card:hover {
+            box-shadow: var(--card-shadow-hover);
+            top: -6px;
+            transform: translateY(-2px);
+        }
+
+        .feature-card .card-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+            color: var(--blue-deep);
+        }
+
+        .feature-card .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0f172a;
+            transition: color var(--transition-smooth);
+        }
+
+        .feature-card .card-desc {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+            transition: color var(--transition-smooth);
+        }
+
+        .category-card {
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+            top: 0;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .category-card:hover {
+            top: -6px;
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .category-card .cat-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .category-card .cat-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .category-card .cat-btn {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            transition: all var(--transition-fast);
+        }
+
+        .cat-mechanics {
+            background: #eff6ff;
+        }
+
+        .cat-mechanics .cat-title {
+            color: #1e3a8a;
+        }
+
+        .cat-electricity {
+            background: #fef2f2;
+        }
+
+        .cat-electricity .cat-title {
+            color: #991b1b;
+        }
+
+        .cat-optics {
+            background: #fffbeb;
+        }
+
+        .cat-optics .cat-title {
+            color: #92400e;
+        }
+
+        .hot-exp-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 28px 28px 24px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.5s ease;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-left: 4px solid transparent;
+            position: relative;
+            top: 0;
+        }
+
+        .hot-exp-card:hover {
+            box-shadow: var(--card-shadow-hover);
+            top: -4px;
+            transform: translateY(-2px);
+        }
+
+        .hot-exp-card .hot-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            letter-spacing: 0.3px;
+        }
+
+        .hot-exp-card .hot-desc {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #475569;
+            flex: 1;
+        }
+
+        .hot-exp-card .hot-btn {
+            align-self: flex-start;
+            height: 38px;
+            padding: 0 20px;
+            border-radius: 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-fast);
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        .hot-exp-card .hot-btn:active {
+            transform: scale(0.96);
+        }
+
+        .hot-projectile {
+            background: #eff9ff;
+            border-left-color: #3b82f6;
+        }
+
+        .hot-projectile .hot-title {
+            color: #1e3a8a;
+        }
+
+        .hot-projectile .hot-btn {
+            background: #3b82f6;
+        }
+
+        .hot-projectile .hot-btn:hover {
+            background: #2563eb;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .hot-freefall {
+            background: #f3fef7;
+            border-left-color: #10b981;
+        }
+
+        .hot-freefall .hot-title {
+            color: #065f46;
+        }
+
+        .hot-freefall .hot-btn {
+            background: #10b981;
+        }
+
+        .hot-freefall .hot-btn:hover {
+            background: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .hot-pendulum {
+            background: #f9f5ff;
+            border-left-color: #8b5cf6;
+        }
+
+        .hot-pendulum .hot-title {
+            color: #5b21b6;
+        }
+
+        .hot-pendulum .hot-btn {
+            background: #8b5cf6;
+        }
+
+        .hot-pendulum .hot-btn:hover {
+            background: #7c3aed;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--footer-text);
+            font-size: 13px;
+            border-top: 1px solid var(--footer-border);
+            margin-top: 40px;
+            transition: background var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #0f172a;
+            transition: color var(--transition-smooth);
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #334155;
+            max-width: 900px;
+            margin: 8px auto 0;
+            transition: color var(--transition-smooth);
+        }
+
+        .theory-banner {
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            transition: background var(--transition-smooth);
+        }
+
+        @media (max-width: 900px) {
+            .theory-banner {
+                grid-template-columns: 1fr;
+            }
+            .formula-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .theory-col h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .theory-col p {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .experiment-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.5s ease;
+            position: relative;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .experiment-card:hover {
+            top: -6px;
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .exp-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color var(--transition-smooth);
+        }
+
+        .difficulty-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .diff-basic {
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .diff-advanced {
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .exp-desc {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .exp-meta {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .exp-meta strong {
+            color: #0f172a;
+        }
+
+        .exp-goals {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exp-goals li {
+            font-size: 13px;
+            color: #334155;
+            padding: 3px 0;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .exp-goals li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1e40af;
+            font-weight: 700;
+        }
+
+        .btn-start-exp {
+            align-self: flex-start;
+            height: 44px;
+            padding: 0 24px;
+            border-radius: var(--radius-md);
+            background: var(--blue-deep);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-start-exp:hover {
+            background: var(--blue-hover);
+            box-shadow: 0 4px 14px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-start-exp:active {
+            transform: scale(0.97);
+        }
+
+        .formula-section {
+            margin: 32px 0 24px;
+        }
+
+        .formula-section .formula-section-title {
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 6px;
+            color: #0f172a;
+            transition: color var(--transition-smooth);
+        }
+
+        .formula-section .formula-section-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 24px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: color var(--transition-smooth);
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .formula-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .formula-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .formula-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 22px 20px 18px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: all var(--transition-smooth);
+            position: relative;
+            top: 0;
+            border-left: 4px solid transparent;
+        }
+
+        .formula-card:hover {
+            top: -4px;
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .formula-card .formula-main {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: 0.6px;
+            line-height: 1.3;
+        }
+
+        .formula-card .formula-desc {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.4;
+            margin-top: 2px;
+        }
+
+        .formula-card.formula-mechanics {
+            background: #eff6ff;
+            border-left-color: #3b82f6;
+        }
+
+        .formula-card.formula-mechanics .formula-main {
+            color: #1e3a8a;
+        }
+
+        .formula-card.formula-electricity {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+        }
+
+        .formula-card.formula-electricity .formula-main {
+            color: #991b1b;
+        }
+
+        .formula-card.formula-optics {
+            background: #fffdf5;
+            border-left-color: #f59e0b;
+        }
+
+        .formula-card.formula-optics .formula-main {
+            color: #92400e;
+        }
+
+        .exp-operation-layout {
+            display: flex;
+            height: calc(100vh - 60px);
+            gap: 0;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            z-index: 500;
+            background: #f8fafc;
+            transition: background var(--transition-smooth);
+        }
+
+        .exp-left-panel {
+            width: 70%;
+            background: var(--exp-left-panel-bg);
+            border-radius: var(--radius-lg);
+            margin: 10px;
+            box-shadow: var(--card-shadow);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: background var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .exp-right-panel {
+            width: 30%;
+            background: transparent;
+            margin: 10px 10px 10px 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-right: 4px;
+        }
+
+        .exp-top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--exp-top-bar-bg);
+            border-bottom: 1px solid var(--exp-top-bar-border);
+            z-index: 501;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            transition: background var(--transition-smooth), border-color var(--transition-smooth);
+        }
+
+        .exp-top-bar .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #334155;
+            background: #f1f5f9;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .exp-top-bar .back-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .exp-top-bar .exp-title-center {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0f172a;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: color var(--transition-smooth);
+        }
+
+        .exp-top-bar .g-toggle-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e40af;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .exp-top-bar .g-toggle-btn:hover {
+            background: #dbeafe;
+        }
+
+        .sim-canvas {
+            flex: 1;
+            border-radius: var(--radius-md);
+            background: var(--sim-canvas-bg);
+            cursor: default;
+            min-height: 300px;
+            transition: background var(--transition-smooth);
+        }
+
+        .right-panel-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            transition: background var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .right-panel-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0f172a;
+            transition: color var(--transition-smooth);
+        }
+
+        .control-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .param-slider-group {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: var(--param-slider-bg);
+            border-radius: var(--radius-md);
+            transition: background var(--transition-smooth);
+        }
+
+        .param-slider-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--param-slider-label);
+            margin-bottom: 4px;
+            transition: color var(--transition-smooth);
+        }
+
+        .param-slider-group label span.val {
+            color: #1e40af;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: right;
+            transition: color var(--transition-smooth);
+        }
+
+        .param-slider-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+            transition: background var(--transition-smooth);
+        }
+
+        .param-slider-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: 2px solid #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background var(--transition-smooth), border-color var(--transition-smooth);
+        }
+
+        .data-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .data-mini-card {
+            background: var(--data-mini-card-bg);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+            transition: background var(--transition-smooth);
+        }
+
+        .data-mini-card .val {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e40af;
+            transition: color var(--transition-smooth);
+        }
+
+        .data-mini-card .lbl {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+            transition: color var(--transition-smooth);
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+
+        .data-table-wrap {
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+
+        .data-table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table-wrap th,
+        .data-table-wrap td {
+            padding: 6px 8px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 11px;
+            transition: border-color var(--transition-smooth);
+        }
+
+        .data-table-wrap th {
+            background: var(--data-table-th-bg);
+            font-weight: 600;
+            transition: background var(--transition-smooth);
+        }
+
+        .tip-box {
+            background: var(--tip-box-bg);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            font-size: 13px;
+            color: var(--tip-box-text);
+            line-height: 1.5;
+            transition: background var(--transition-smooth), color var(--transition-smooth);
+        }
+
+        .conclusion-box {
+            background: var(--conclusion-box-bg);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-size: 13px;
+            color: var(--conclusion-box-text);
+            line-height: 1.5;
+            border-left: 3px solid var(--conclusion-box-border);
+            transition: background var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth);
+        }
+
+        .settings-group {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+            transition: background var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .settings-group h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0f172a;
+            transition: color var(--transition-smooth);
+        }
+
+        .settings-group.settings-theme {
+            background: #f0f4ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .settings-group.settings-interact {
+            background: #fef7ed;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .settings-group.settings-params {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+        }
+
+        .settings-group.settings-reset {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--setting-row-border);
+            flex-wrap: wrap;
+            gap: 12px;
+            transition: border-color var(--transition-smooth);
+        }
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+        .setting-label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #334155;
+            transition: color var(--transition-smooth);
+        }
+        .radio-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .radio-option {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1.5px solid var(--radio-option-border);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            background: var(--radio-option-bg);
+            transition: all var(--transition-fast);
+            user-select: none;
+        }
+        .radio-option.selected {
+            background: #1e40af;
+            color: #fff;
+            border-color: #1e40af;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: var(--toggle-off-bg);
+            border-radius: 13px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+        .toggle-switch.on {
+            background: var(--toggle-on-bg);
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            transition: all var(--transition-fast);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        .toggle-switch.on::after {
+            left: 25px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+            transition: background var(--transition-smooth);
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal-box {
+            background: var(--modal-bg);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: background var(--transition-smooth), color var(--transition-smooth);
+        }
+        .modal-box h4 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .modal-box p {
+            color: var(--modal-desc);
+            transition: color var(--transition-smooth);
+        }
+        .modal-box .modal-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        .about-hero {
+            text-align: center;
+            padding: 60px 20px;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .about-hero .about-icon {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+        }
+        .about-hero h1 {
+            transition: color var(--transition-smooth);
+        }
+        .about-hero p {
+            transition: color var(--transition-smooth);
+        }
+        .dark-banner {
+            background: #0f172a;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            color: #fff;
+            text-align: center;
+            margin: 32px 0;
+            transition: background var(--transition-smooth), color var(--transition-smooth);
+        }
+        .dark-banner h3 {
+            color: #fff;
+        }
+        .dark-banner .contact-info {
+            color: #93c5fd;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        .about-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+            transition: background var(--transition-smooth), color var(--transition-smooth);
+        }
+        .about-footer a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+        .about-mission-card {
+            background: #f0f7ff;
+        }
+        .about-tech-card {
+            background: #fef9e7;
+        }
+        .about-team-card {
+            background: #f2f8f0;
+        }
+        .contact-banner {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            margin: 32px 0;
+            color: #0f172a;
+            transition: background var(--transition-smooth), color var(--transition-smooth);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="global-nav" id="globalNav">
+        <a class="nav-brand" onclick="navigateTo('index')" title="高中物理实验室">
+            <div class="brand-icon">
+                <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="22" cy="22" r="20" fill="none" stroke="#0ea5e9" stroke-width="2.5" />
+                    <ellipse cx="22" cy="22" rx="8" ry="14" fill="none" stroke="#0ea5e9" stroke-width="2" />
+                    <ellipse cx="22" cy="22" rx="14" ry="6" fill="none" stroke="#0ea5e9" stroke-width="1.8" />
+                    <circle cx="22" cy="22" r="3.5" fill="#0ea5e9" />
+                </svg>
+            </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a data-page="index" class="nav-active" onclick="navigateTo('index')">首页</a></li>
+            <li><a data-page="mechanics" onclick="navigateTo('mechanics')">力学实验</a></li>
+            <li><a data-page="electricity" onclick="navigateTo('electricity')">电磁学实验</a></li>
+            <li><a data-page="optics" onclick="navigateTo('optics')">光学实验</a></li>
+            <li><a data-page="settings" onclick="navigateTo('settings')">设置</a></li>
+            <li><a data-page="about" onclick="navigateTo('about')">关于</a></li>
+        </ul>
+    </nav>
+
+    <div class="exp-top-bar hidden" id="expTopBar">
+        <button class="back-btn" onclick="closeExperiment()">← 返回实验列表</button>
+        <span class="exp-title-center" id="expTopTitle">实验操作</span>
+        <button class="g-toggle-btn" id="gToggleBtn" onclick="toggleGValue()">g=9.8m/s²</button>
+    </div>
+
+    <div class="page-container" id="mainPageContainer">
+        <div class="page active" id="page-index">
+            <section class="hero-section">
+                <div class="hero-icon">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#0ea5e9" stroke-width="4" />
+                        <ellipse cx="60" cy="60" rx="22" ry="38" fill="none" stroke="#0ea5e9" stroke-width="3.5" />
+                        <ellipse cx="60" cy="60" rx="36" ry="16" fill="none" stroke="#0ea5e9" stroke-width="3" />
+                        <circle cx="60" cy="60" r="10" fill="#0ea5e9" />
+                        <circle cx="60" cy="22" r="3" fill="#93c5fd" opacity="0.7" />
+                        <circle cx="90" cy="50" r="2.5" fill="#93c5fd" opacity="0.6" />
+                    </svg>
+                </div>
+                <h1 class="hero-title">高中物理实验室</h1>
+                <p class="hero-subtitle">专业的高中物理虚拟仿真实验平台，还原教材核心实验，让物理学习更生动、更直观、更安全</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('mechanics')">开始探索</button>
+                    <button class="btn btn-outline" onclick="navigateTo('about')">了解更多</button>
+                </div>
+            </section>
+            <h2 class="section-title">平台特色</h2>
+            <p class="section-subtitle">我们致力于为高中生提供最贴合教材的虚拟实验体验</p>
+            <div class="card-grid cols-4">
+                <div class="feature-card"><div class="card-icon"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" fill="none" stroke="#1e40af" stroke-width="2.5"/><line x1="14" y1="14" x2="34" y2="14" stroke="#1e40af" stroke-width="2"/><line x1="14" y1="20" x2="30" y2="20" stroke="#1e40af" stroke-width="2"/><line x1="14" y1="26" x2="28" y2="26" stroke="#1e40af" stroke-width="2"/></svg></div><div class="card-title">贴合教材的实验内容</div><div class="card-desc">100% 覆盖人教版高中物理必修 + 选择性必修核心实验，从基础到进阶，完全匹配课堂教学进度</div></div>
+                <div class="feature-card"><div class="card-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="7" fill="none" stroke="#1e40af" stroke-width="2.5"/><line x1="24" y1="23" x2="24" y2="38" stroke="#1e40af" stroke-width="2.5"/><line x1="16" y1="30" x2="32" y2="30" stroke="#1e40af" stroke-width="2"/></svg></div><div class="card-title">沉浸式互动学习</div><div class="card-desc">自由调节实验参数，实时反馈实验数据，直观理解物理原理，告别抽象公式记忆</div></div>
+                <div class="feature-card"><div class="card-icon"><svg viewBox="0 0 48 48"><path d="M24 6L6 16v10c0 12 7.5 22 18 24 10.5-2 18-12 18-24V16L24 6z" fill="none" stroke="#1e40af" stroke-width="2.5"/><circle cx="24" cy="24" r="6" fill="none" stroke="#1e40af" stroke-width="2"/></svg></div><div class="card-title">零风险安全环境</div><div class="card-desc">全虚拟实验环境，无需担心电路短路、器材破损等安全问题，放心大胆探索物理规律</div></div>
+                <div class="feature-card"><div class="card-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#1e40af" stroke-width="2.5"/><circle cx="24" cy="24" r="4" fill="#1e40af"/><line x1="24" y1="6" x2="24" y2="12" stroke="#1e40af" stroke-width="2"/><line x1="24" y1="36" x2="24" y2="42" stroke="#1e40af" stroke-width="2"/></svg></div><div class="card-title">高精度物理模拟</div><div class="card-desc">基于真实物理定律的数值模拟，数据完全符合教材公式，精准还原实验现象与误差规律</div></div>
+            </div>
+            <h2 class="section-title">实验分类</h2>
+            <p class="section-subtitle">按照物理学科体系分类，系统性学习高中物理核心实验</p>
+            <div class="card-grid cols-3">
+                <a class="category-card cat-mechanics" onclick="navigateTo('mechanics')"><div class="cat-title">力学实验</div><div class="cat-subtitle">探索运动与力的核心规律</div><span class="cat-btn">查看实验</span></a>
+                <a class="category-card cat-electricity" onclick="navigateTo('electricity')"><div class="cat-title">电磁学实验</div><div class="cat-subtitle">解锁电与磁的底层逻辑</div><span class="cat-btn">查看实验</span></a>
+                <a class="category-card cat-optics" onclick="navigateTo('optics')"><div class="cat-title">光学实验</div><div class="cat-subtitle">探寻光的传播与波动奥秘</div><span class="cat-btn">查看实验</span></a>
+            </div>
+            <h2 class="section-title">热门实验</h2>
+            <p class="section-subtitle">同学们最常实践的经典力学实验，点击下方按钮即可直接开始探索</p>
+            <div class="card-grid cols-3" style="margin-bottom:48px;">
+                <div class="hot-exp-card hot-projectile"><span class="hot-title">平抛运动实验</span><p class="hot-desc">研究平抛物体的运动规律，验证运动的合成与分解原理，描绘清晰的抛物线轨迹，掌握实验数据处理方法。</p><button class="hot-btn" onclick="openExperiment('projectile')">开始实验</button></div>
+                <div class="hot-exp-card hot-freefall"><span class="hot-title">自由落体运动实验</span><p class="hot-desc">观察物体仅受重力作用下的下落过程，验证自由落体公式 h=½gt²，测算当地重力加速度 g 值。</p><button class="hot-btn" onclick="openExperiment('freefall')">开始实验</button></div>
+                <div class="hot-exp-card hot-pendulum"><span class="hot-title">用单摆测量重力加速度</span><p class="hot-desc">利用单摆的等时性，探究摆长与周期的关系，验证单摆周期公式 T=2π√(L/g)，精准测定重力加速度。</p><button class="hot-btn" onclick="openExperiment('pendulum')">开始实验</button></div>
+            </div>
+            <div class="site-footer">©2026 高中物理实验室</div>
+        </div>
+
+        <div class="page" id="page-mechanics">
+            <div class="page-header"><h1>力学实验</h1><p>探索物体运动的基本规律，理解力与运动的关系，掌握经典力学核心概念</p></div>
+            <div class="theory-banner" style="background:#e8f4f4;"><div class="theory-col"><h3 style="color:#1e3a8a;">运动学</h3><p>研究物体运动的几何性质，包括位移、速度、加速度等运动参数的变化规律，对应人教版必修第一册第一章、第二章</p></div><div class="theory-col"><h3 style="color:#1e3a8a;">动力学</h3><p>研究力与运动的关系，牛顿三大定律是动力学的基础，描述力如何改变物体的运动状态，对应人教版必修第一册第三章、第四章</p></div><div class="theory-col"><h3 style="color:#1e3a8a;">守恒定律</h3><p>能量守恒、动量守恒等基本守恒定律，是分析复杂力学问题的核心工具，对应人教版必修第二册、选择性必修第一册</p></div></div>
+            <div class="card-grid cols-2" id="mechanicsExperiments"></div>
+            <div class="formula-section"><h3 class="formula-section-title">📐 力学核心公式速览</h3><p class="formula-section-subtitle">熟记这些公式，理解力学实验背后的物理规律</p><div class="formula-grid"><div class="formula-card formula-mechanics"><div class="formula-main">F = ma</div><div class="formula-desc">牛顿第二定律：物体加速度与合外力成正比，与质量成反比，是经典力学的核心方程。</div></div><div class="formula-card formula-mechanics"><div class="formula-main">v = v₀ + at</div><div class="formula-desc">匀变速直线运动速度公式：描述速度随时间均匀变化的基本运动规律。</div></div><div class="formula-card formula-mechanics"><div class="formula-main">W = ΔEₖ = ½mv² − ½mv₀²</div><div class="formula-desc">动能定理：合外力对物体所做的功等于物体动能的变化量。</div></div></div></div>
+            <div class="site-footer">©2026 高中物理实验室</div>
+        </div>
+
+        <div class="page" id="page-electricity">
+            <div class="page-header"><h1>电磁学实验</h1><p>探索电的奥秘，理解电路核心原理，掌握电学基本定律与电磁现象规律</p></div>
+            <div class="theory-banner" style="background:#fee2e2;"><div class="theory-col"><h3 style="color:#991b1b;">静电学</h3><p>研究静止电荷的性质和相互作用，包括库仑定律、电场和电势等核心概念，对应人教版必修第三册第一章、第二章</p></div><div class="theory-col"><h3 style="color:#991b1b;">电路理论</h3><p>研究电流在导体中的流动规律，包括欧姆定律、基尔霍夫定律等基本原理，对应人教版必修第三册第三章、第十一章、第十二章</p></div><div class="theory-col"><h3 style="color:#991b1b;">电磁感应与电磁场</h3><p>研究电与磁的相互关系，包括电磁感应、交变电流、电磁波等重要现象，对应人教版选择性必修第二册</p></div></div>
+            <div class="card-grid cols-2" id="electricityExperiments"></div>
+            <div class="formula-section"><h3 class="formula-section-title">⚡ 电磁学核心公式速览</h3><p class="formula-section-subtitle">熟记这些公式，理解电磁学实验背后的物理规律</p><div class="formula-grid"><div class="formula-card formula-electricity"><div class="formula-main">I = U / R</div><div class="formula-desc">欧姆定律：导体中的电流与两端电压成正比，与导体电阻成反比。</div></div><div class="formula-card formula-electricity"><div class="formula-main">R = ρL / S</div><div class="formula-desc">电阻定律：导体电阻与材料电阻率ρ、长度L成正比，与横截面积S成反比。</div></div><div class="formula-card formula-electricity"><div class="formula-main">Q = I²Rt</div><div class="formula-desc">焦耳定律：电流通过导体产生的热量与电流平方、电阻和通电时间成正比。</div></div></div></div>
+            <div class="site-footer">©2026 高中物理实验室</div>
+        </div>
+
+        <div class="page" id="page-optics">
+            <div class="page-header"><h1>光学实验</h1><p>探索光的奥秘，理解光的传播规律，掌握几何光学和波动光学的基本原理</p></div>
+            <div class="theory-banner" style="background:#fef3c7;"><div class="theory-col"><h3 style="color:#92400e;">几何光学</h3><p>研究光的直线传播、反射和折射规律，以及透镜和镜面的成像原理，对应人教版选择性必修第一册 第四章</p></div><div class="theory-col"><h3 style="color:#92400e;">波动光学</h3><p>研究光的波动性质，包括干涉、衍射、偏振等现象，揭示光的波粒二象性本质，对应人教版选择性必修第一册 第五章</p></div><div class="theory-col"><h3 style="color:#92400e;">光学器件</h3><p>学习各种光学器件的工作原理，如透镜、棱镜、光栅等的应用，掌握光路作图与分析方法</p></div></div>
+            <div class="card-grid cols-2" id="opticsExperiments"></div>
+            <div class="formula-section"><h3 class="formula-section-title">🔬 光学核心公式速览</h3><p class="formula-section-subtitle">熟记这些公式，理解光学实验背后的物理规律</p><div class="formula-grid"><div class="formula-card formula-optics"><div class="formula-main">n₁ sinθ₁ = n₂ sinθ₂</div><div class="formula-desc">折射定律（斯涅尔定律）：光在两种介质界面处，入射角与折射角的正弦之比等于折射率之比。</div></div><div class="formula-card formula-optics"><div class="formula-main">Δx = Lλ / d</div><div class="formula-desc">双缝干涉条纹间距公式：相邻明（暗）条纹间距与屏幕距离L、波长λ成正比，与双缝间距d成反比。</div></div><div class="formula-card formula-optics"><div class="formula-main">sin C = 1 / n</div><div class="formula-desc">全反射临界角公式：光从光密介质（折射率n）射向光疏介质时，发生全反射的最小入射角满足此关系。</div></div></div></div>
+            <div class="site-footer">©2026 高中物理实验室</div>
+        </div>
+
+        <div class="page" id="page-settings">
+            <div class="page-header"><h1>设置</h1><p>自定义您的实验平台体验</p></div>
+            <div class="settings-group settings-theme"><h3>🎨 主题与显示设置</h3><div class="setting-row"><span class="setting-label">页面主题</span><div class="radio-group" id="themeRadios"><span class="radio-option selected" data-val="light">浅色模式（默认）</span><span class="radio-option" data-val="dark">深色模式</span><span class="radio-option" data-val="eye-care">护眼模式（低蓝光暖色调）</span></div></div><div class="setting-row"><span class="setting-label">页面字体大小</span><div class="radio-group" id="fontSizeRadios"><span class="radio-option" data-val="small">小</span><span class="radio-option selected" data-val="medium">中（默认）</span><span class="radio-option" data-val="large">大</span></div></div></div>
+            <div class="settings-group settings-interact"><h3>🔊 交互与音效设置</h3><div class="setting-row"><span class="setting-label">按钮点击音效</span><span class="toggle-switch on" id="toggleSound" onclick="toggleSwitch(this)"></span></div><div class="setting-row"><span class="setting-label">页面转场动画</span><span class="toggle-switch on" id="togglePageAnim" onclick="toggleSwitch(this)"></span></div><div class="setting-row"><span class="setting-label">实验过程动画</span><span class="toggle-switch on" id="toggleExpAnim" onclick="toggleSwitch(this)"></span></div><div class="setting-row"><span class="setting-label">实验网格背景（坐标轴方格）</span><span class="toggle-switch on" id="toggleGrid" onclick="toggleSwitch(this)"></span></div></div>
+            <div class="settings-group settings-params"><h3>⚙️ 实验默认参数设置</h3><div class="setting-row"><span class="setting-label">实验默认 g 值</span><div class="radio-group" id="gDefaultRadios"><span class="radio-option selected" data-val="9.8">9.8m/s²（默认）</span><span class="radio-option" data-val="10">10m/s²（考试常用）</span></div></div></div>
+            <div class="settings-group settings-reset"><h3>🔄 重置设置</h3><button class="btn btn-danger btn-sm" onclick="showResetModal()">恢复默认设置</button></div>
+            <div class="site-footer">©2026 高中物理实验室</div>
+        </div>
+
+        <div class="page" id="page-about">
+            <div class="about-hero"><div class="about-icon"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#0ea5e9" stroke-width="3.5"/><ellipse cx="50" cy="50" rx="18" ry="32" fill="none" stroke="#0ea5e9" stroke-width="3"/><ellipse cx="50" cy="50" rx="30" ry="13" fill="none" stroke="#0ea5e9" stroke-width="2.5"/><circle cx="50" cy="50" r="8" fill="#0ea5e9"/></svg></div><h1 style="font-size:48px;font-weight:700;">关于我们</h1><p style="font-size:20px;max-width:900px;margin:12px auto;color:#334155;line-height:1.6;">我们致力于为高中生提供最贴合教材的虚拟物理实验平台，让物理学习变得更加生动有趣，让每个学生都能在安全的环境中探索物理的奥秘，助力高中物理学习与高考备考。</p></div>
+            <h2 class="section-title">🎯 我们的使命</h2><p class="section-subtitle">通过先进的技术手段，为高中物理教育提供创新的解决方案</p>
+            <div class="card-grid cols-4"><div class="feature-card about-mission-card"><div class="card-title">📚 全面的教材实验内容</div><div class="card-desc">覆盖人教版全部核心实验</div></div><div class="feature-card about-mission-card"><div class="card-title">🔬 精确的物理模拟</div><div class="card-desc">基于真实物理定律数值模拟</div></div><div class="feature-card about-mission-card"><div class="card-title">🎮 沉浸式互动学习体验</div><div class="card-desc">自由调节参数实时反馈</div></div><div class="feature-card about-mission-card"><div class="card-title">🛡️ 安全可靠的实验环境</div><div class="card-desc">零风险虚拟实验空间</div></div></div>
+            <h2 class="section-title">💻 技术特色</h2><div class="card-grid cols-3"><div class="feature-card about-tech-card"><div class="card-title">⚡ 实时物理模拟引擎</div><div class="card-desc">高精度数值计算，60fps流畅动画</div></div><div class="feature-card about-tech-card"><div class="card-title">📱 响应式设计</div><div class="card-desc">适配桌面端与平板横屏</div></div><div class="feature-card about-tech-card"><div class="card-title">🖥️ 直观交互式界面</div><div class="card-desc">简洁明了的操作面板</div></div></div>
+            <h2 class="section-title">👨‍💻 开发团队</h2><div class="card-grid cols-3"><div class="feature-card about-team-card"><div class="card-title">🧑‍🏫 物理教育专家</div><div class="card-desc">确保内容100%贴合课标</div></div><div class="feature-card about-team-card"><div class="card-title">👨‍💻 软件工程师</div><div class="card-desc">构建稳定高效的平台</div></div><div class="feature-card about-team-card"><div class="card-title">🎨 UI/UX 设计师</div><div class="card-desc">打造极简护眼界面</div></div></div>
+            <p style="text-align:center;font-size:18px;font-weight:600;margin:24px 0;">开发者：邵徽鸿、赵睿</p>
+            <div class="contact-banner"><h3 style="font-size:32px;font-weight:700;">📞 联系我们</h3><p style="font-size:18px;margin-bottom:24px;">如果您有任何问题、建议或合作需求，欢迎随时联系我们：</p><div style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap;"><div style="background:rgba(255,255,255,0.7);border-radius:12px;padding:20px 24px;min-width:180px;"><div style="font-size:24px;margin-bottom:8px;">📧</div><div style="font-weight:600;font-size:16px;">功能反馈</div><div style="font-size:14px;color:#334155;">QQ 3247986671</div></div><div style="background:rgba(255,255,255,0.7);border-radius:12px;padding:20px 24px;min-width:180px;"><div style="font-size:24px;margin-bottom:8px;">🤝</div><div style="font-weight:600;font-size:16px;">教学合作</div><div style="font-size:14px;color:#334155;">可通过 QQ 咨询获取合作方案</div></div></div></div>
+            <div class="about-footer"><strong>高中物理实验室</strong> | <span>首页</span> · <span>力学实验</span> · <span>电磁学实验</span> · <span>光学实验</span><br>©2026 高中物理实验室 版权所有</div>
+        </div>
+    </div>
+
+    <div class="exp-operation-layout hidden" id="expOperationLayout">
+        <div class="exp-left-panel" id="expLeftPanel">
+            <canvas class="sim-canvas" id="simCanvas"></canvas>
+        </div>
+        <div class="exp-right-panel" id="expRightPanel">
+            <div class="right-panel-card"><h3>控制面板</h3><div class="control-row"><button class="btn btn-primary btn-sm" id="btnStartExp">开始实验</button><button class="btn btn-gray btn-sm" id="btnResetExp">重置实验</button></div><div id="expParamsContainer"></div><div style="margin:8px 0;"><label style="font-size:13px;cursor:pointer;"><input type="checkbox" id="chkShowTrajectory"> 显示辅助线/预测轨迹</label></div><div class="control-row" style="margin-top:8px;"><button class="btn btn-primary btn-sm" id="btnExportData">导出数据</button><button class="btn btn-gray btn-sm" id="btnRecordVideo">录制视频</button></div><div class="tip-box" id="expTips"><strong>操作提示：</strong><br>1. 调节实验参数；2. 点击开始实验进行数据采集；3. 查看数据与实验结论；4. 导出数据保存结果</div></div>
+            <div class="right-panel-card"><h3>实时数据分析</h3><div class="data-mini-grid"><div class="data-mini-card"><div class="val" id="dpCount">0</div><div class="lbl">数据点数</div></div><div class="data-mini-card"><div class="val" id="dpAvg">--</div><div class="lbl">平均测量值</div></div><div class="data-mini-card"><div class="val" id="dpMax">--</div><div class="lbl">最大测量值</div></div><div class="data-mini-card"><div class="val" id="dpMin">--</div><div class="lbl">最小测量值</div></div></div></div>
+            <div class="right-panel-card"><h3>实验数据与关系图</h3><div class="chart-container"><canvas id="expChart"></canvas></div><div class="data-table-wrap" style="margin-top:8px;"><table id="expDataTable"><thead><tr><th>序号</th><th>自变量</th><th>测量值</th><th>理论值</th><th>误差</th></tr></thead><tbody></tbody></table></div></div>
+            <div class="right-panel-card"><h3>知识点与实验结论</h3><div id="expKnowledge" style="font-size:13px;color:#334155;line-height:1.5;"><strong>核心知识点：</strong>根据实验类型动态加载</div><div class="conclusion-box" id="expConclusion" style="margin-top:8px;"><strong>实验结论：</strong>运行实验后将基于数据生成结论</div></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="resetModal">
+        <div class="modal-box"><h4>确认恢复默认设置</h4><p>所有自定义设置将恢复为初始默认值，此操作不可撤销。</p><div class="modal-btns"><button class="btn btn-gray btn-sm" onclick="hideResetModal()">取消</button><button class="btn btn-danger btn-sm" onclick="confirmReset()">确认恢复</button></div></div>
+    </div>
+
+    <script>
+        const APP = {
+            currentPage: 'index',
+            currentExperiment: null,
+            gValue: 9.8,
+            defaultG: 9.8,
+            soundEnabled: true,
+            pageAnimEnabled: true,
+            expAnimEnabled: true,
+            showGrid: true,
+            theme: 'light',
+            fontSize: 'medium',
+            experimentRunning: false,
+            experimentData: [],
+            chartInstance: null,
+            animationId: null,
+            simState: {},
+            userParams: {},
+        };
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        function getAudioCtx() { if (!audioCtx) audioCtx = new AudioCtx(); return audioCtx; }
+        function playClickSound() { if (!APP.soundEnabled) return; try { const ctx = getAudioCtx(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = 800; osc.type = 'sine'; gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1); osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.1); } catch (e) {} }
+
+        function navigateTo(pageName) {
+            playClickSound();
+            if (APP.currentExperiment) { closeExperiment(true); }
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById('page-' + pageName);
+            if (targetPage) {
+                if (APP.pageAnimEnabled) { targetPage.style.animation = 'none'; targetPage.offsetHeight; targetPage.style.animation = 'fadeSlideIn 0.3s ease forwards'; }
+                targetPage.classList.add('active');
+            }
+            APP.currentPage = pageName;
+            document.querySelectorAll('#navMenu li a').forEach(a => { a.classList.remove('nav-active'); if (a.getAttribute('data-page') === pageName) a.classList.add('nav-active'); });
+            document.getElementById('globalNav').classList.remove('hidden-nav');
+            document.getElementById('expTopBar').classList.add('hidden');
+            document.getElementById('expOperationLayout').classList.add('hidden');
+            document.getElementById('mainPageContainer').classList.remove('no-nav-padding');
+            document.getElementById('mainPageContainer').style.display = '';
+            if (pageName === 'settings') { syncSettingsUI(); }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageName === 'mechanics') renderMechanicsExperiments();
+            if (pageName === 'electricity') renderElectricityExperiments();
+            if (pageName === 'optics') renderOpticsExperiments();
+        }
+
+        function syncSettingsUI() {
+            const soundSwitch = document.getElementById('toggleSound');
+            const pageAnimSwitch = document.getElementById('togglePageAnim');
+            const expAnimSwitch = document.getElementById('toggleExpAnim');
+            const gridSwitch = document.getElementById('toggleGrid');
+            if (soundSwitch) { if (APP.soundEnabled) soundSwitch.classList.add('on'); else soundSwitch.classList.remove('on'); }
+            if (pageAnimSwitch) { if (APP.pageAnimEnabled) pageAnimSwitch.classList.add('on'); else pageAnimSwitch.classList.remove('on'); }
+            if (expAnimSwitch) { if (APP.expAnimEnabled) expAnimSwitch.classList.add('on'); else expAnimSwitch.classList.remove('on'); }
+            if (gridSwitch) { if (APP.showGrid) gridSwitch.classList.add('on'); else gridSwitch.classList.remove('on'); }
+            document.querySelectorAll('#themeRadios .radio-option').forEach(r => { r.classList.remove('selected'); if (r.getAttribute('data-val') === APP.theme) r.classList.add('selected'); });
+            document.querySelectorAll('#fontSizeRadios .radio-option').forEach(r => { r.classList.remove('selected'); if (r.getAttribute('data-val') === APP.fontSize) r.classList.add('selected'); });
+            document.querySelectorAll('#gDefaultRadios .radio-option').forEach(r => { r.classList.remove('selected'); if (parseFloat(r.getAttribute('data-val')) === APP.defaultG) r.classList.add('selected'); });
+        }
+
+        const experimentsDB = {
+            'projectile': { id: 'projectile', name: '平抛运动实验', category: 'mechanics', difficulty: 'basic', difficultyLabel: '基础', desc: '研究平抛物体的运动规律，验证平抛运动可分解为水平方向的匀速直线运动与竖直方向的自由落体运动', textbook: '人教版必修第二册 第五章 抛体运动', examPoints: '运动的合成与分解、平抛运动规律、实验数据处理与误差分析', goals: ['理解平抛运动的分解原理', '验证平抛运动的水平、竖直分运动规律', '掌握平抛运动轨迹的绘制与数据处理方法', '分析实验误差来源与减小方法'], knowledge: '平抛运动可分解为：水平方向匀速直线运动 x=v₀t，竖直方向自由落体运动 y=½gt²。轨迹方程为 y=(g/2v₀²)x²，是一条抛物线。', defaultParams: { v0: 7, launchHeight: 280 }, },
+            'newton2': { id: 'newton2', name: '验证牛顿第二定律实验', category: 'mechanics', difficulty: 'advanced', difficultyLabel: '进阶', desc: '探究物体加速度与合外力、质量的关系，验证牛顿第二定律 F=ma 的正确性', textbook: '人教版必修第一册 第四章 运动和力的关系', examPoints: '控制变量法、牛顿第二定律、实验系统误差分析、图像法处理数据', goals: ['掌握控制变量法的实验设计思路', '验证加速度与合外力成正比、与质量成反比的规律', '学会用图像法处理实验数据', '分析实验系统误差与偶然误差'], knowledge: '牛顿第二定律：F=ma。控制变量法：保持质量不变，研究a-F关系；保持力不变，研究a-m关系。', defaultParams: { mass: 1.0, force: 0.5 }, },
+            'pendulum': { id: 'pendulum', name: '用单摆测量重力加速度实验', category: 'mechanics', difficulty: 'basic', difficultyLabel: '基础', desc: '研究单摆的周期性运动，探索摆长与周期的关系，验证单摆周期公式，测量重力加速度 g', textbook: '人教版选择性必修第一册 第二章 机械振动', examPoints: '单摆周期公式、重力加速度的测量、游标卡尺/秒表的使用、实验误差分析', goals: ['理解单摆的简谐运动条件与规律', '验证单摆周期公式 T=2π√(L/g)', '分析摆长对单摆周期的影响', '掌握测量重力加速度的实验方法'], knowledge: '单摆周期公式：T=2π√(L/g)。在小角度摆动（θ<5°）时，单摆近似做简谐运动。', defaultParams: { length: 200, angle: 6.87 }, },
+            'freefall': { id: 'freefall', name: '自由落体运动实验', category: 'mechanics', difficulty: 'basic', difficultyLabel: '基础', desc: '观察物体在重力作用下的自由下落运动，验证自由落体运动规律，测量重力加速度 g', textbook: '人教版必修第一册 第二章 匀变速直线运动的研究', examPoints: '匀变速直线运动规律、自由落体运动、重力加速度测量、逐差法处理数据', goals: ['理解自由落体运动的规律与条件', '验证自由落体运动学公式 h=½gt²', '掌握测量重力加速度的实验方法', '分析自由落体运动的v-t、x-t图像'], knowledge: '自由落体运动：v=gt，h=½gt²，v²=2gh。初速度为零、仅受重力作用的匀加速直线运动。', defaultParams: { launchHeight: 320 }, },
+            'induction': { id: 'induction', name: '探究电磁感应现象实验', category: 'electricity', difficulty: 'advanced', difficultyLabel: '进阶', desc: '探究感应电流的产生条件，理解电磁感应的核心规律，验证法拉第电磁感应定律', textbook: '人教版选择性必修第二册 第二章 电磁感应', examPoints: '感应电流产生条件、法拉第电磁感应定律、磁通量变化、电磁感应现象的应用', goals: ['理解电磁感应现象的本质', '掌握感应电流的产生条件', '验证法拉第电磁感应定律', '学会判断感应电流的方向'], knowledge: '法拉第电磁感应定律：闭合电路中感应电动势与磁通量变化率成正比。产生感应电流的条件是穿过闭合电路的磁通量发生变化。', defaultParams: { speed: 2.5 }, },
+            'lenzlaw': { id: 'lenzlaw', name: '探究影响感应电流方向的因素（楞次定律）', category: 'electricity', difficulty: 'advanced', difficultyLabel: '进阶', desc: '通过实验探究感应电流方向与磁通量变化的关系，验证楞次定律，理解"来拒去留"的物理本质', textbook: '人教版选择性必修第二册 第二章 电磁感应', examPoints: '楞次定律、右手定则、感应电流方向判断、磁通量变化', goals: ['理解楞次定律的表述及物理意义', '掌握用楞次定律判断感应电流方向的方法', '通过实验验证感应电流方向与磁通量变化的关系'], knowledge: '楞次定律：感应电流的磁场总要阻碍引起感应电流的磁通量的变化。概括为"增反减同"。右手定则用于判定部分导体切割磁感线时感应电流的方向。', defaultParams: { speed: 2.5, pole: 'N', direction: 'insert' }, },
+            'resistivity': { id: 'resistivity', name: '测定金属丝的电阻率实验', category: 'electricity', difficulty: 'basic', difficultyLabel: '基础', desc: '用伏安法测量金属丝的电阻，结合长度、横截面积测量，计算金属丝的电阻率', textbook: '人教版必修第三册 第十一章 电路及其应用', examPoints: '伏安法测电阻、螺旋测微器/游标卡尺的使用、电阻率计算、实验电路选择', goals: ['掌握伏安法测电阻的电路设计方法', '学会螺旋测微器、游标卡尺的读数方法', '掌握电阻率的计算原理与方法'], knowledge: '电阻定律：R=ρL/S。伏安法测电阻：R=U/I。电流表内接适合测大电阻，外接适合测小电阻。金属丝材料默认使用镍铬合金，标准电阻率ρ₀≈1.0×10⁻⁶ Ω·m。', defaultParams: { wireLength: 1.0, wireDiameter: 0.5, baseVoltage: 3.0 }, },
+            'refraction': { id: 'refraction', name: '探究光的折射定律实验', category: 'optics', difficulty: 'basic', difficultyLabel: '基础', desc: '研究光通过介质时的折射现象，验证光的折射定律（斯涅尔定律），测量介质的折射率', textbook: '人教版选择性必修第一册 第四章 光', examPoints: '光的折射定律、折射率的测量、全反射现象、光路作图', goals: ['理解光的折射定律的核心内容', '掌握测量介质折射率的实验方法', '观察全反射现象，理解全反射的条件'], knowledge: '折射定律（斯涅尔定律）：n₁sinθ₁=n₂sinθ₂。折射率n=c/v。全反射条件：光从光密到光疏介质，入射角≥临界角。默认介质折射率n₂=1.50（玻璃）。', defaultParams: { n2: 1.50, incidentAngle: 45 }, },
+            'interference': { id: 'interference', name: '用双缝干涉测量光的波长实验', category: 'optics', difficulty: 'advanced', difficultyLabel: '进阶', desc: '观察光的双缝干涉现象，理解光的波动性，通过干涉条纹间距测量单色光的波长', textbook: '人教版选择性必修第一册 第五章 光的干涉、衍射和偏振', examPoints: '双缝干涉原理、干涉条纹间距公式、光的波长测量、实验装置调节', goals: ['理解光的双缝干涉原理与条件', '观察双缝干涉的条纹特征', '验证干涉条纹间距公式Δx=Lλ/d'], knowledge: '双缝干涉条纹间距：Δx=Lλ/d。明条纹条件：d·sinθ=kλ。光的波动性的重要实验证据。默认使用钠光灯（λ≈589nm），双缝间距d=0.50mm。', defaultParams: { slitDistance: 0.50, wavelength: 589, screenDistance: 1.5 }, },
+        };
+
+        function getExperimentsByCategory(cat) { return Object.values(experimentsDB).filter(e => e.category === cat); }
+        function renderExperimentCards(containerId, experiments) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = experiments.map(exp => `
+            <div class="experiment-card">
+              <div class="exp-name">${exp.name}<span class="difficulty-tag ${exp.difficulty==='basic'?'diff-basic':'diff-advanced'}">${exp.difficultyLabel}</span></div>
+              <p class="exp-desc">${exp.desc}</p>
+              <p class="exp-meta"><strong>教材对应：</strong>${exp.textbook}</p>
+              <p class="exp-meta"><strong>高考核心考点：</strong>${exp.examPoints}</p>
+              <ul class="exp-goals">${exp.goals.map(g=>`<li>${g}</li>`).join('')}</ul>
+              <button class="btn-start-exp" onclick="openExperiment('${exp.id}')">开始实验</button>
+            </div>`).join('');
+        }
+        function renderMechanicsExperiments() { renderExperimentCards('mechanicsExperiments', getExperimentsByCategory('mechanics')); }
+        function renderElectricityExperiments() { renderExperimentCards('electricityExperiments', getExperimentsByCategory('electricity')); }
+        function renderOpticsExperiments() { renderExperimentCards('opticsExperiments', getExperimentsByCategory('optics')); }
+
+        function buildParamsUI(exp) {
+            const container = document.getElementById('expParamsContainer');
+            if (!container) return;
+            const dp = exp.defaultParams || {};
+            let html = '';
+            if (exp.id === 'projectile') {
+                const v0 = APP.userParams.v0 != null ? APP.userParams.v0 : (dp.v0 || 7);
+                const lh = APP.userParams.launchHeight != null ? APP.userParams.launchHeight : (dp.launchHeight || 280);
+                html += `<div class="param-slider-group"><label>初速度 v₀ <span class="val" id="valV0">${v0.toFixed(1)} m/s</span></label><input type="range" id="sliderV0" min="1" max="18" step="0.1" value="${v0}"></div><div class="param-slider-group"><label>发射高度 <span class="val" id="valLaunchH">${lh.toFixed(0)} px</span></label><input type="range" id="sliderLaunchH" min="50" max="450" step="1" value="${lh}"></div>`;
+            } else if (exp.id === 'freefall') {
+                const lh = APP.userParams.launchHeight != null ? APP.userParams.launchHeight : (dp.launchHeight || 320);
+                html += `<div class="param-slider-group"><label>初始高度 <span class="val" id="valLaunchH">${lh.toFixed(0)} px</span></label><input type="range" id="sliderLaunchH" min="50" max="450" step="1" value="${lh}"></div>`;
+            } else if (exp.id === 'pendulum') {
+                const len = APP.userParams.length != null ? APP.userParams.length : (dp.length || 200);
+                const angDeg = APP.userParams.angleDeg != null ? APP.userParams.angleDeg : (dp.angle || 6.87);
+                html += `<div class="param-slider-group"><label>摆长 L <span class="val" id="valLength">${len.toFixed(0)} px</span></label><input type="range" id="sliderLength" min="60" max="380" step="1" value="${len}"></div><div class="param-slider-group"><label>初始角度 θ <span class="val" id="valAngle">${angDeg.toFixed(1)}°</span></label><input type="range" id="sliderAngle" min="1" max="18" step="0.1" value="${angDeg}"></div>`;
+            } else if (exp.id === 'newton2') {
+                const mass = APP.userParams.mass != null ? APP.userParams.mass : (dp.mass || 1.0);
+                const force = APP.userParams.force != null ? APP.userParams.force : (dp.force || 0.5);
+                html += `<div class="param-slider-group"><label>小车质量 M <span class="val" id="valMass">${mass.toFixed(1)} kg</span></label><input type="range" id="sliderMass" min="0.5" max="3.0" step="0.1" value="${mass}"></div><div class="param-slider-group"><label>拉力 F <span class="val" id="valForce">${force.toFixed(2)} N</span></label><input type="range" id="sliderForce" min="0.1" max="2.0" step="0.05" value="${force}"></div>`;
+            } else if (exp.id === 'induction') {
+                const speed = APP.userParams.speed != null ? APP.userParams.speed : (dp.speed || 2.5);
+                html += `<div class="param-slider-group"><label>磁铁移动速度 <span class="val" id="valSpeed">${speed.toFixed(1)} cm/s</span></label><input type="range" id="sliderSpeed" min="0.5" max="6.0" step="0.1" value="${speed}"></div>`;
+            } else if (exp.id === 'lenzlaw') {
+                const speed = APP.userParams.speed != null ? APP.userParams.speed : (dp.speed || 2.5);
+                const pole = APP.userParams.pole || (dp.pole || 'N');
+                const direction = APP.userParams.direction || (dp.direction || 'insert');
+                html += `<div class="param-slider-group"><label>磁铁移动速度 <span class="val" id="valSpeed">${speed.toFixed(1)} cm/s</span></label><input type="range" id="sliderSpeed" min="0.5" max="6.0" step="0.1" value="${speed}"></div>`;
+                html += `<div style="margin-bottom:10px;"><span style="font-size:12px;font-weight:600;color:#475569;">磁极方向</span><div class="radio-group" id="poleRadios"><span class="radio-option ${pole==='N'?'selected':''}" data-val="N">N极向下</span><span class="radio-option ${pole==='S'?'selected':''}" data-val="S">S极向下</span></div></div>`;
+                html += `<div style="margin-bottom:10px;"><span style="font-size:12px;font-weight:600;color:#475569;">运动方向</span><div class="radio-group" id="dirRadios"><span class="radio-option ${direction==='insert'?'selected':''}" data-val="insert">插入线圈</span><span class="radio-option ${direction==='pull'?'selected':''}" data-val="pull">拔出线圈</span></div></div>`;
+            } else if (exp.id === 'resistivity') {
+                const wl = APP.userParams.wireLength != null ? APP.userParams.wireLength : (dp.wireLength || 1.0);
+                const wd = APP.userParams.wireDiameter != null ? APP.userParams.wireDiameter : (dp.wireDiameter || 0.5);
+                const bv = APP.userParams.baseVoltage != null ? APP.userParams.baseVoltage : (dp.baseVoltage || 3.0);
+                html += `<div class="param-slider-group"><label>金属丝长度 L <span class="val" id="valWireLength">${wl.toFixed(1)} m</span></label><input type="range" id="sliderWireLength" min="0.5" max="2.0" step="0.1" value="${wl}"></div>`;
+                html += `<div class="param-slider-group"><label>金属丝直径 d <span class="val" id="valWireDiameter">${wd.toFixed(2)} mm</span></label><input type="range" id="sliderWireDiameter" min="0.20" max="1.00" step="0.05" value="${wd}"></div>`;
+                html += `<div class="param-slider-group"><label>基准电压 U <span class="val" id="valBaseVoltage">${bv.toFixed(1)} V</span></label><input type="range" id="sliderBaseVoltage" min="1.0" max="6.0" step="0.1" value="${bv}"></div>`;
+                html += `<p style="font-size:11px;color:#64748b;margin-top:4px;">材料：镍铬合金 | 标准电阻率 ρ₀=1.0×10⁻⁶ Ω·m</p>`;
+            } else if (exp.id === 'refraction') {
+                const n2 = APP.userParams.n2 != null ? APP.userParams.n2 : (dp.n2 || 1.50);
+                const ia = APP.userParams.incidentAngle != null ? APP.userParams.incidentAngle : (dp.incidentAngle || 45);
+                html += `<div class="param-slider-group"><label>介质折射率 n₂ <span class="val" id="valN2">${n2.toFixed(2)}</span></label><input type="range" id="sliderN2" min="1.10" max="2.50" step="0.05" value="${n2}"></div>`;
+                html += `<div class="param-slider-group"><label>入射角 θ₁ <span class="val" id="valIncidentAngle">${ia.toFixed(0)}°</span></label><input type="range" id="sliderIncidentAngle" min="10" max="80" step="1" value="${ia}"></div>`;
+                html += `<p style="font-size:11px;color:#64748b;margin-top:4px;">空气折射率 n₁=1.00 | 光从空气射入介质</p>`;
+            } else if (exp.id === 'interference') {
+                const sd = APP.userParams.slitDistance != null ? APP.userParams.slitDistance : (dp.slitDistance || 0.50);
+                const wl2 = APP.userParams.wavelength != null ? APP.userParams.wavelength : (dp.wavelength || 589);
+                const scd = APP.userParams.screenDistance != null ? APP.userParams.screenDistance : (dp.screenDistance || 1.5);
+                html += `<div class="param-slider-group"><label>双缝间距 d <span class="val" id="valSlitDistance">${sd.toFixed(2)} mm</span></label><input type="range" id="sliderSlitDistance" min="0.10" max="1.00" step="0.05" value="${sd}"></div>`;
+                html += `<div class="param-slider-group"><label>光波波长 λ <span class="val" id="valWavelength">${wl2.toFixed(0)} nm</span></label><input type="range" id="sliderWavelength" min="400" max="700" step="5" value="${wl2}"></div>`;
+                html += `<div class="param-slider-group"><label>屏幕距离 L <span class="val" id="valScreenDistance">${scd.toFixed(1)} m</span></label><input type="range" id="sliderScreenDistance" min="0.5" max="3.0" step="0.1" value="${scd}"></div>`;
+                html += `<p style="font-size:11px;color:#64748b;margin-top:4px;">Δx = Lλ/d | 默认钠光589nm</p>`;
+            } else { html += '<p style="font-size:12px;color:#64748b;padding:6px 0;">此实验暂无额外可调参数，请直接运行。</p>'; }
+            container.innerHTML = html;
+            bindParamSliders(exp);
+            if (exp.id === 'lenzlaw') {
+                document.getElementById('poleRadios')?.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('radio-option')) { playClickSound(); this.querySelectorAll('.radio-option').forEach(r => r.classList.remove('selected')); e.target.classList.add('selected'); APP.userParams.pole = e.target.getAttribute('data-val'); APP.simState.pole = APP.userParams.pole; if (!APP.experimentRunning) renderSimCanvas(); }
+                });
+                document.getElementById('dirRadios')?.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('radio-option')) { playClickSound(); this.querySelectorAll('.radio-option').forEach(r => r.classList.remove('selected')); e.target.classList.add('selected'); APP.userParams.direction = e.target.getAttribute('data-val'); APP.simState.direction = APP.userParams.direction; if (!APP.experimentRunning) renderSimCanvas(); }
+                });
+            }
+        }
+
+        function bindParamSliders(exp) {
+            if (exp.id === 'projectile') {
+                const sliderV0 = document.getElementById('sliderV0'); const sliderLaunchH = document.getElementById('sliderLaunchH');
+                if (sliderV0) sliderV0.addEventListener('input', () => { const v = parseFloat(sliderV0.value); APP.userParams.v0 = v; APP.simState.v0 = v; document.getElementById('valV0').textContent = v.toFixed(1) + ' m/s'; if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderLaunchH) sliderLaunchH.addEventListener('input', () => { const v = parseInt(sliderLaunchH.value); APP.userParams.launchHeight = v; APP.simState.launchHeight = v; document.getElementById('valLaunchH').textContent = v.toFixed(0) + ' px'; if (!APP.experimentRunning) renderSimCanvas(); });
+            } else if (exp.id === 'freefall') {
+                const sliderLaunchH = document.getElementById('sliderLaunchH');
+                if (sliderLaunchH) sliderLaunchH.addEventListener('input', () => { const v = parseInt(sliderLaunchH.value); APP.userParams.launchHeight = v; APP.simState.launchHeight = v; document.getElementById('valLaunchH').textContent = v.toFixed(0) + ' px'; if (!APP.experimentRunning) renderSimCanvas(); });
+            } else if (exp.id === 'pendulum') {
+                const sliderLength = document.getElementById('sliderLength'); const sliderAngle = document.getElementById('sliderAngle');
+                if (sliderLength) sliderLength.addEventListener('input', () => { const v = parseInt(sliderLength.value); APP.userParams.length = v; APP.simState.length = v; document.getElementById('valLength').textContent = v.toFixed(0) + ' px'; if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderAngle) sliderAngle.addEventListener('input', () => { const v = parseFloat(sliderAngle.value); APP.userParams.angleDeg = v; APP.simState.angle = v * Math.PI / 180; document.getElementById('valAngle').textContent = v.toFixed(1) + '°'; if (!APP.experimentRunning) renderSimCanvas(); });
+            } else if (exp.id === 'newton2') {
+                const sliderMass = document.getElementById('sliderMass'); const sliderForce = document.getElementById('sliderForce');
+                if (sliderMass) sliderMass.addEventListener('input', () => { const v = parseFloat(sliderMass.value); APP.userParams.mass = v; APP.simState.mass = v; document.getElementById('valMass').textContent = v.toFixed(1) + ' kg'; if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderForce) sliderForce.addEventListener('input', () => { const v = parseFloat(sliderForce.value); APP.userParams.force = v; APP.simState.force = v; document.getElementById('valForce').textContent = v.toFixed(2) + ' N'; if (!APP.experimentRunning) renderSimCanvas(); });
+            } else if (exp.id === 'induction' || exp.id === 'lenzlaw') {
+                const sliderSpeed = document.getElementById('sliderSpeed');
+                if (sliderSpeed) sliderSpeed.addEventListener('input', () => { const v = parseFloat(sliderSpeed.value); APP.userParams.speed = v; APP.simState.speed = v; document.getElementById('valSpeed').textContent = v.toFixed(1) + ' cm/s'; if (!APP.experimentRunning) renderSimCanvas(); });
+            } else if (exp.id === 'resistivity') {
+                const sliderWireLength = document.getElementById('sliderWireLength'); const sliderWireDiameter = document.getElementById('sliderWireDiameter'); const sliderBaseVoltage = document.getElementById('sliderBaseVoltage');
+                if (sliderWireLength) sliderWireLength.addEventListener('input', () => { const v = parseFloat(sliderWireLength.value); APP.userParams.wireLength = v; APP.simState.wireLength = v; document.getElementById('valWireLength').textContent = v.toFixed(1) + ' m'; if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderWireDiameter) sliderWireDiameter.addEventListener('input', () => { const v = parseFloat(sliderWireDiameter.value); APP.userParams.wireDiameter = v; APP.simState.wireDiameter = v; document.getElementById('valWireDiameter').textContent = v.toFixed(2) + ' mm'; if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderBaseVoltage) sliderBaseVoltage.addEventListener('input', () => { const v = parseFloat(sliderBaseVoltage.value); APP.userParams.baseVoltage = v; APP.simState.baseVoltage = v; document.getElementById('valBaseVoltage').textContent = v.toFixed(1) + ' V'; if (!APP.experimentRunning) renderSimCanvas(); });
+            } else if (exp.id === 'refraction') {
+                const sliderN2 = document.getElementById('sliderN2'); const sliderIncidentAngle = document.getElementById('sliderIncidentAngle');
+                if (sliderN2) sliderN2.addEventListener('input', () => { const v = parseFloat(sliderN2.value); APP.userParams.n2 = v; APP.simState.n2 = v; document.getElementById('valN2').textContent = v.toFixed(2); if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderIncidentAngle) sliderIncidentAngle.addEventListener('input', () => { const v = parseInt(sliderIncidentAngle.value); APP.userParams.incidentAngle = v; APP.simState.incidentAngle = v; document.getElementById('valIncidentAngle').textContent = v.toFixed(0) + '°'; if (!APP.experimentRunning) renderSimCanvas(); });
+            } else if (exp.id === 'interference') {
+                const sliderSlitDistance = document.getElementById('sliderSlitDistance'); const sliderWavelength = document.getElementById('sliderWavelength'); const sliderScreenDistance = document.getElementById('sliderScreenDistance');
+                if (sliderSlitDistance) sliderSlitDistance.addEventListener('input', () => { const v = parseFloat(sliderSlitDistance.value); APP.userParams.slitDistance = v; APP.simState.slitDistance = v; document.getElementById('valSlitDistance').textContent = v.toFixed(2) + ' mm'; if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderWavelength) sliderWavelength.addEventListener('input', () => { const v = parseInt(sliderWavelength.value); APP.userParams.wavelength = v; APP.simState.wavelength = v; document.getElementById('valWavelength').textContent = v.toFixed(0) + ' nm'; if (!APP.experimentRunning) renderSimCanvas(); });
+                if (sliderScreenDistance) sliderScreenDistance.addEventListener('input', () => { const v = parseFloat(sliderScreenDistance.value); APP.userParams.screenDistance = v; APP.simState.screenDistance = v; document.getElementById('valScreenDistance').textContent = v.toFixed(1) + ' m'; if (!APP.experimentRunning) renderSimCanvas(); });
+            }
+        }
+
+        function openExperiment(expId) {
+            playClickSound();
+            const exp = experimentsDB[expId];
+            if (!exp) return;
+            APP.currentExperiment = exp;
+            APP.experimentData = [];
+            APP.experimentRunning = false;
+            APP.userParams = {};
+            if (APP.animationId) { cancelAnimationFrame(APP.animationId); APP.animationId = null; }
+            APP.gValue = APP.defaultG;
+            updateGButton();
+            document.getElementById('globalNav').classList.add('hidden-nav');
+            document.getElementById('mainPageContainer').style.display = 'none';
+            document.getElementById('expTopBar').classList.remove('hidden');
+            document.getElementById('expOperationLayout').classList.remove('hidden');
+            document.getElementById('expTopTitle').textContent = exp.name;
+            document.getElementById('expKnowledge').innerHTML = '<strong>核心知识点：</strong>' + exp.knowledge;
+            document.getElementById('expConclusion').innerHTML = '<strong>实验结论：</strong>运行实验后将基于数据生成结论';
+            document.getElementById('dpCount').textContent = '0';
+            document.getElementById('dpAvg').textContent = '--';
+            document.getElementById('dpMax').textContent = '--';
+            document.getElementById('dpMin').textContent = '--';
+            document.getElementById('expDataTable').querySelector('tbody').innerHTML = '';
+            if (APP.chartInstance) { APP.chartInstance.destroy(); APP.chartInstance = null; }
+            buildParamsUI(exp);
+            initSimState(exp);
+            renderSimCanvas();
+            updateExpTips(exp);
+            bindExpButtons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeExperiment(silent = false) {
+            if (!silent) playClickSound();
+            if (APP.animationId) { cancelAnimationFrame(APP.animationId); APP.animationId = null; }
+            APP.currentExperiment = null;
+            APP.experimentRunning = false;
+            APP.experimentData = [];
+            APP.userParams = {};
+            if (APP.chartInstance) { APP.chartInstance.destroy(); APP.chartInstance = null; }
+            document.getElementById('globalNav').classList.remove('hidden-nav');
+            document.getElementById('expTopBar').classList.add('hidden');
+            document.getElementById('expOperationLayout').classList.add('hidden');
+            document.getElementById('mainPageContainer').style.display = '';
+            document.getElementById('mainPageContainer').classList.remove('no-nav-padding');
+            const paramsContainer = document.getElementById('expParamsContainer');
+            if (paramsContainer) paramsContainer.innerHTML = '';
+            if (APP.currentPage === 'mechanics') renderMechanicsExperiments();
+            if (APP.currentPage === 'electricity') renderElectricityExperiments();
+            if (APP.currentPage === 'optics') renderOpticsExperiments();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleGValue() { playClickSound(); APP.gValue = APP.gValue === 9.8 ? 10 : 9.8; updateGButton(); if (APP.currentExperiment && APP.experimentRunning) { resetExperiment(); } renderSimCanvas(); }
+        function updateGButton() { document.getElementById('gToggleBtn').textContent = 'g=' + APP.gValue.toFixed(1) + 'm/s²'; }
+
+        function initSimState(exp) {
+            const dp = exp.defaultParams || {};
+            APP.simState = { expId: exp.id, time: 0, dt: 0.05, running: false };
+            if (exp.id === 'projectile') {
+                const v0 = APP.userParams.v0 != null ? APP.userParams.v0 : (dp.v0 || 8);
+                const launchHeight = APP.userParams.launchHeight != null ? APP.userParams.launchHeight : (dp.launchHeight || 300);
+                Object.assign(APP.simState, { v0, launchHeight, ballX: 50, ballY: 50, trailPoints: [], theoreticalTrail: [] });
+            } else if (exp.id === 'freefall') {
+                const launchHeight = APP.userParams.launchHeight != null ? APP.userParams.launchHeight : (dp.launchHeight || 320);
+                Object.assign(APP.simState, { launchHeight, ballX: 300, ballY: 10, trailPoints: [] });
+            } else if (exp.id === 'pendulum') {
+                const length = APP.userParams.length != null ? APP.userParams.length : (dp.length || 200);
+                const angleDeg = APP.userParams.angleDeg != null ? APP.userParams.angleDeg : (dp.angle || 6.87);
+                Object.assign(APP.simState, { length, angleDeg, angle: angleDeg * Math.PI / 180, ballX: 300, ballY: 200 });
+            } else if (exp.id === 'newton2') {
+                const mass = APP.userParams.mass != null ? APP.userParams.mass : (dp.mass || 1.0);
+                const force = APP.userParams.force != null ? APP.userParams.force : (dp.force || 0.5);
+                Object.assign(APP.simState, { mass, force, carX: 0, carV: 0, trailPoints: [] });
+            } else if (exp.id === 'induction') {
+                const speed = APP.userParams.speed != null ? APP.userParams.speed : (dp.speed || 2.5);
+                Object.assign(APP.simState, { speed, magnetY: -120, current: 0, trailPoints: [] });
+            } else if (exp.id === 'lenzlaw') {
+                const speed = APP.userParams.speed != null ? APP.userParams.speed : (dp.speed || 2.5);
+                const pole = APP.userParams.pole || (dp.pole || 'N');
+                const direction = APP.userParams.direction || (dp.direction || 'insert');
+                Object.assign(APP.simState, { speed, pole, direction, magnetY: direction === 'insert' ? -120 : 120, current: 0, trailPoints: [] });
+            } else if (exp.id === 'resistivity') {
+                const wl = APP.userParams.wireLength != null ? APP.userParams.wireLength : (dp.wireLength || 1.0);
+                const wd = APP.userParams.wireDiameter != null ? APP.userParams.wireDiameter : (dp.wireDiameter || 0.5);
+                const bv = APP.userParams.baseVoltage != null ? APP.userParams.baseVoltage : (dp.baseVoltage || 3.0);
+                Object.assign(APP.simState, { wireLength: wl, wireDiameter: wd, baseVoltage: bv });
+            } else if (exp.id === 'refraction') {
+                const n2 = APP.userParams.n2 != null ? APP.userParams.n2 : (dp.n2 || 1.50);
+                const ia = APP.userParams.incidentAngle != null ? APP.userParams.incidentAngle : (dp.incidentAngle || 45);
+                Object.assign(APP.simState, { n2, incidentAngle: ia });
+            } else if (exp.id === 'interference') {
+                const sd = APP.userParams.slitDistance != null ? APP.userParams.slitDistance : (dp.slitDistance || 0.50);
+                const wl2 = APP.userParams.wavelength != null ? APP.userParams.wavelength : (dp.wavelength || 589);
+                const scd = APP.userParams.screenDistance != null ? APP.userParams.screenDistance : (dp.screenDistance || 1.5);
+                Object.assign(APP.simState, { slitDistance: sd, wavelength: wl2, screenDistance: scd });
+            }
+            APP.simState.trailPoints = APP.simState.trailPoints || [];
+            APP.simState.time = 0;
+        }
+
+        function drawGridBackground(ctx, w, h) {
+            const isDark = document.body.classList.contains('dark-mode');
+            ctx.save();
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = isDark ? '#0f172a' : '#fafafa';
+            ctx.fillRect(0, 0, w, h);
+            const gridColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)';
+            const axisColor = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)';
+            const spacing = 40;
+            ctx.strokeStyle = gridColor;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = spacing; x < w; x += spacing) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+            for (let y = spacing; y < h; y += spacing) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+            ctx.stroke();
+            const cx = Math.round(w / 2); const cy = Math.round(h / 2);
+            ctx.strokeStyle = axisColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+            ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function renderSimCanvas() {
+            const canvas = document.getElementById('simCanvas');
+            if (!canvas || !APP.currentExperiment) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width - 40;
+            canvas.height = rect.height - 40;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            if (APP.showGrid) { drawGridBackground(ctx, w, h); } else { ctx.clearRect(0, 0, w, h); ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#0f172a' : '#fafafa'; ctx.fillRect(0, 0, w, h); }
+            const exp = APP.currentExperiment;
+            const sim = APP.simState;
+            if (exp.id === 'projectile') drawProjectileSim(ctx, w, h, sim);
+            else if (exp.id === 'freefall') drawFreefallSim(ctx, w, h, sim);
+            else if (exp.id === 'pendulum') drawPendulumSim(ctx, w, h, sim);
+            else if (exp.id === 'newton2') drawNewton2Sim(ctx, w, h, sim);
+            else if (exp.id === 'induction') drawInductionSim(ctx, w, h, sim);
+            else if (exp.id === 'lenzlaw') drawLenzlawSim(ctx, w, h, sim);
+            else if (exp.id === 'resistivity') drawResistivitySim(ctx, w, h, sim);
+            else if (exp.id === 'refraction') drawRefractionSim(ctx, w, h, sim);
+            else if (exp.id === 'interference') drawInterferenceSim(ctx, w, h, sim);
+            else { ctx.fillStyle = '#64748b'; ctx.font = '18px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔬 ' + exp.name + ' - 实验装置仿真区域', w / 2, h / 2); ctx.fillStyle = '#94a3b8'; ctx.font = '14px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('（完整仿真模拟开发中，当前展示实验框架）', w / 2, h / 2 + 30); }
+        }
+
+        function drawProjectileSim(ctx, w, h, sim) {
+            const groundY = h - 40; const startX = 60; const startY = groundY - sim.launchHeight;
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(w - 20, groundY); ctx.stroke();
+            ctx.fillStyle = '#e2e8f0'; ctx.fillRect(20, groundY, w - 40, 40);
+            ctx.fillStyle = '#64748b'; ctx.fillRect(startX - 10, startY - 15, 20, 15); ctx.fillRect(startX - 5, startY - 30, 10, 20);
+            ctx.strokeStyle = '#1e40af'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]); ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(startX + sim.v0 * 30, startY); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = '#1e40af'; ctx.beginPath(); ctx.moveTo(startX + sim.v0 * 30, startY); ctx.lineTo(startX + sim.v0 * 30 - 8, startY - 5); ctx.lineTo(startX + sim.v0 * 30 - 8, startY + 5); ctx.fill();
+            ctx.fillStyle = '#1e40af'; ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('v₀=' + sim.v0.toFixed(1) + 'm/s', startX + sim.v0 * 10, startY - 14);
+            const bx = startX + sim.ballX; const by = startY + sim.ballY;
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 2; ctx.stroke();
+            if (sim.trailPoints.length > 1) { ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(sim.trailPoints[0].x, sim.trailPoints[0].y); for (let i = 1; i < sim.trailPoints.length; i++) ctx.lineTo(sim.trailPoints[i].x, sim.trailPoints[i].y); ctx.stroke(); }
+            const showTrajectory = document.getElementById('chkShowTrajectory')?.checked;
+            if (showTrajectory || sim.trailPoints.length === 0) { ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); const pts = []; for (let t = 0; t < 4; t += 0.03) { const tx = startX + sim.v0 * t * 28; const ty = startY + 0.5 * APP.gValue * t * t * 28; if (ty < groundY && tx < w - 20) pts.push({ x: tx, y: ty }); } if (pts.length > 1) { ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); } ctx.setLineDash([]); ctx.fillStyle = '#3b82f6'; ctx.font = '11px "PingFang SC","Microsoft YaHei",sans-serif'; if (pts.length > 5) { const mid = pts[Math.floor(pts.length / 2)]; ctx.fillText('理论轨迹', mid.x + 5, mid.y - 5); } }
+            ctx.fillStyle = '#0f172a'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('水平方向: x=v₀t', w - 180, 30); ctx.fillText('竖直方向: y=½gt²', w - 180, 50);
+        }
+
+        function drawFreefallSim(ctx, w, h, sim) {
+            const groundY = h - 40; const startX = w / 2; const startY = 50;
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(w - 20, groundY); ctx.stroke();
+            ctx.fillStyle = '#e2e8f0'; ctx.fillRect(20, groundY, w - 40, 40);
+            const by = startY + sim.ballY;
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(startX, Math.min(by, groundY - 8), 10, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('自由落体: h=½gt²', w - 170, 30); ctx.fillText('下落高度: ' + (Math.min(sim.ballY, groundY - startY - 16)).toFixed(0) + 'px', w - 170, 50);
+            if (sim.trailPoints.length > 1) { ctx.strokeStyle = 'rgba(239,68,68,0.4)'; ctx.lineWidth = 3; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(sim.trailPoints[0].x, sim.trailPoints[0].y); for (let i = 1; i < sim.trailPoints.length; i++) ctx.lineTo(sim.trailPoints[i].x, sim.trailPoints[i].y); ctx.stroke(); ctx.setLineDash([]); }
+        }
+
+        function drawPendulumSim(ctx, w, h, sim) {
+            const pivotX = w / 2; const pivotY = 60; const L = sim.length || 200; const angle = sim.angle || 0.1;
+            const bx = pivotX + L * Math.sin(angle); const by = pivotY + L * Math.cos(angle);
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pivotX, pivotY); ctx.lineTo(bx, by); ctx.stroke();
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(pivotX, pivotY, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('单摆: T=2π√(L/g)', w - 160, 30); ctx.fillText('摆长: ' + L + 'px | g=' + APP.gValue.toFixed(1), w - 160, 50);
+        }
+
+        function drawNewton2Sim(ctx, w, h, sim) {
+            const groundY = h - 50; const startX = 80; const carWidth = 60; const carHeight = 22; const wheelR = 8;
+            const carY = groundY - carHeight - wheelR; const carX = startX + sim.carX;
+            if (carX > w - 100) sim.carX = w - 100 - startX;
+            ctx.fillStyle = '#64748b'; ctx.fillRect(startX - 20, groundY, w - startX + 40, 30);
+            ctx.fillStyle = '#f59e0b'; ctx.fillRect(carX, carY, carWidth, carHeight);
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(carX + 12, groundY - wheelR, wheelR, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(carX + carWidth - 12, groundY - wheelR, wheelR, 0, Math.PI * 2); ctx.fill();
+            const forceArrowX = carX + carWidth + 10;
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(forceArrowX, carY + carHeight / 2); ctx.lineTo(forceArrowX + sim.force * 40, carY + carHeight / 2); ctx.stroke();
+            ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(forceArrowX + sim.force * 40, carY + carHeight / 2); ctx.lineTo(forceArrowX + sim.force * 40 - 6, carY + carHeight / 2 - 4); ctx.lineTo(forceArrowX + sim.force * 40 - 6, carY + carHeight / 2 + 4); ctx.fill();
+            ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillStyle = '#dc2626'; ctx.fillText('F=' + sim.force.toFixed(2) + 'N', forceArrowX + 5, carY + carHeight / 2 - 6);
+            ctx.fillStyle = '#0f172a'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('小车质量: ' + sim.mass.toFixed(1) + ' kg', w - 180, 30); ctx.fillText('位移: ' + (sim.carX / 40).toFixed(2) + ' m', w - 180, 50);
+        }
+
+        function drawInductionSim(ctx, w, h, sim) {
+            const coilCenterX = w / 2; const coilCenterY = h / 2; const coilH = 90; const coilW = 50;
+            ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
+            for (let i = 0; i < 8; i++) { const offset = (i - 3.5) * 6; ctx.beginPath(); ctx.ellipse(coilCenterX, coilCenterY + offset, coilW, 12, 0, 0, Math.PI * 2); ctx.stroke(); }
+            ctx.fillStyle = '#1e40af'; ctx.font = '14px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('螺线管', coilCenterX - 24, coilCenterY - coilH / 2 - 15);
+            const magnetW = 24; const magnetH = 50; const magnetX = coilCenterX - magnetW / 2; const magnetY = coilCenterY + sim.magnetY;
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(magnetX, magnetY, magnetW, magnetH / 2); ctx.fillStyle = '#2563eb'; ctx.fillRect(magnetX, magnetY + magnetH / 2, magnetW, magnetH / 2);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('N', magnetX + 6, magnetY + 18); ctx.fillText('S', magnetX + 6, magnetY + magnetH - 10);
+            const meterX = w - 90; const meterY = h / 2 - 40;
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(meterX, meterY, 35, 0.7 * Math.PI, 2.3 * Math.PI); ctx.stroke();
+            const needleAngle = 1.5 * Math.PI + sim.current * 1.5;
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(meterX, meterY); ctx.lineTo(meterX + 25 * Math.cos(needleAngle), meterY + 25 * Math.sin(needleAngle)); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('电流表', meterX - 16, meterY + 48); ctx.fillText('感应电流: ' + (sim.current * 100).toFixed(1) + ' mA', w - 180, 30);
+        }
+
+        function drawLenzlawSim(ctx, w, h, sim) { drawInductionSim(ctx, w, h, sim); const coilCenterX = w / 2; ctx.fillStyle = '#0f172a'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('磁极: ' + (sim.pole || 'N') + ' | 方向: ' + (sim.direction === 'insert' ? '插入' : '拔出'), w - 180, 50); }
+
+        function drawResistivitySim(ctx, w, h, sim) {
+            const cx = w / 2; const cy = h / 2;
+            const wireStartX = Math.round(cx - 140); const wireEndX = Math.round(cx + 140); const wireY = Math.round(cy - 20);
+            ctx.strokeStyle = '#b45309'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(wireStartX, wireY); ctx.lineTo(wireEndX, wireY); ctx.stroke();
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(wireStartX, wireY - 16); ctx.lineTo(wireEndX, wireY - 16); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = '#475569'; ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('金属丝 L=' + (sim.wireLength || 1.0).toFixed(1) + 'm  d=' + (sim.wireDiameter || 0.5).toFixed(2) + 'mm', cx, wireY - 22); ctx.textAlign = 'start';
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(wireStartX, wireY, 5, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(wireEndX, wireY, 5, 0, Math.PI * 2); ctx.fill();
+            const batteryX = Math.round(cx - 250); const batteryY = wireY;
+            ctx.strokeStyle = '#1e40af'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(batteryX, batteryY - 30); ctx.lineTo(batteryX + 16, batteryY - 30); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(batteryX + 8, batteryY - 18); ctx.lineTo(batteryX + 16, batteryY - 18); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(batteryX + 8, batteryY + 18); ctx.lineTo(batteryX + 16, batteryY + 18); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(batteryX, batteryY + 30); ctx.lineTo(batteryX + 16, batteryY + 30); ctx.stroke();
+            ctx.fillStyle = '#1e40af'; ctx.font = '11px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('电源 U=' + (sim.baseVoltage || 3.0).toFixed(1) + 'V', batteryX + 8, batteryY + 48); ctx.textAlign = 'start';
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(batteryX + 16, batteryY - 30); ctx.lineTo(batteryX + 26, batteryY - 30); ctx.lineTo(batteryX + 26, batteryY + 30); ctx.lineTo(batteryX + 16, batteryY + 30); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(batteryX + 26, batteryY + 30); ctx.lineTo(batteryX + 26, wireY); ctx.lineTo(wireStartX, wireY); ctx.stroke();
+            const ammeterX = Math.round(batteryX + 60); const ammeterY = wireY;
+            ctx.strokeStyle = '#1e40af'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ammeterX, ammeterY, 22, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#1e40af'; ctx.font = 'bold 14px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('A', ammeterX, ammeterY + 5); ctx.textAlign = 'start';
+            const voltmeterX = Math.round(cx); const voltmeterY = wireY - 55;
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(voltmeterX, voltmeterY, 20, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#dc2626'; ctx.font = 'bold 13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('V', voltmeterX, voltmeterY + 5); ctx.textAlign = 'start';
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(wireStartX + 15, wireY); ctx.lineTo(wireStartX + 15, voltmeterY - 20); ctx.lineTo(voltmeterX, voltmeterY - 20); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(wireEndX - 15, wireY); ctx.lineTo(wireEndX - 15, voltmeterY - 30); ctx.lineTo(voltmeterX + 14, voltmeterY - 30); ctx.lineTo(voltmeterX + 14, voltmeterY + 6); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(wireEndX, wireY); ctx.lineTo(wireEndX + 40, wireY); ctx.lineTo(wireEndX + 40, batteryY - 30); ctx.lineTo(batteryX + 26, batteryY - 30); ctx.stroke();
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.beginPath(); const switchX = wireEndX + 20; ctx.moveTo(switchX, wireY); ctx.lineTo(switchX + 18, wireY - 10); ctx.stroke();
+            const S = Math.PI * Math.pow((sim.wireDiameter || 0.5) * 1e-3 / 2, 2);
+            const R_theoretical = 1.0e-6 * (sim.wireLength || 1.0) / S;
+            const I_theoretical = (sim.baseVoltage || 3.0) / R_theoretical;
+            ctx.fillStyle = '#0f172a'; ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif';
+            ctx.fillText('R=ρL/S≈' + R_theoretical.toFixed(2) + 'Ω', w - 190, 28);
+            ctx.fillText('I≈U/R≈' + I_theoretical.toFixed(3) + 'A', w - 190, 48);
+            ctx.fillText('ρ₀=1.0×10⁻⁶Ω·m', w - 190, 68);
+        }
+
+        function drawRefractionSim(ctx, w, h, sim) {
+            const interfaceY = Math.round(h * 0.55); const cx = Math.round(w / 2);
+            ctx.fillStyle = '#e0f2fe'; ctx.fillRect(0, 0, w, interfaceY);
+            ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, interfaceY, w, h - interfaceY);
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, interfaceY); ctx.lineTo(w, interfaceY); ctx.stroke();
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(cx, interfaceY - 160); ctx.lineTo(cx, interfaceY + 160); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = '#475569'; ctx.font = '11px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('法线', cx + 16, interfaceY - 80); ctx.textAlign = 'start';
+            ctx.fillStyle = '#e0f2fe'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('空气 n₁=1.00', 16, 24);
+            ctx.fillStyle = '#92400e'; ctx.fillText('介质 n₂=' + (sim.n2 || 1.50).toFixed(2), 16, interfaceY + 20);
+            const iaRad = (sim.incidentAngle || 45) * Math.PI / 180;
+            const sinRefr = Math.sin(iaRad) / (sim.n2 || 1.50);
+            const raRad = Math.asin(Math.min(sinRefr, 1));
+            const refrAngleDeg = raRad * 180 / Math.PI;
+            const incidentLen = 130;
+            const refractLen = 130;
+            const ix = cx - incidentLen * Math.sin(iaRad); const iy = interfaceY - incidentLen * Math.cos(iaRad);
+            const rx = cx + refractLen * Math.sin(raRad); const ry = interfaceY + refractLen * Math.cos(raRad);
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(cx, interfaceY); ctx.stroke();
+            const arrowAngle1 = Math.atan2(interfaceY - iy, cx - ix); ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(cx, interfaceY); ctx.lineTo(cx - 12 * Math.cos(arrowAngle1 - 0.5), interfaceY - 12 * Math.sin(arrowAngle1 - 0.5)); ctx.lineTo(cx - 12 * Math.cos(arrowAngle1 + 0.5), interfaceY - 12 * Math.sin(arrowAngle1 + 0.5)); ctx.fill();
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(cx, interfaceY); ctx.lineTo(rx, ry); ctx.stroke();
+            const arrowAngle2 = Math.atan2(ry - interfaceY, rx - cx); ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 12 * Math.cos(arrowAngle2 - 0.5), ry - 12 * Math.sin(arrowAngle2 - 0.5)); ctx.lineTo(rx - 12 * Math.cos(arrowAngle2 + 0.5), ry - 12 * Math.sin(arrowAngle2 + 0.5)); ctx.fill();
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, interfaceY, 35, -Math.PI / 2 - iaRad, -Math.PI / 2); ctx.stroke();
+            ctx.fillStyle = '#f59e0b'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('θ₁=' + (sim.incidentAngle || 45).toFixed(0) + '°', ix - 20, iy + 6);
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, interfaceY, 30, -Math.PI / 2, -Math.PI / 2 + raRad); ctx.stroke();
+            ctx.fillStyle = '#ef4444'; ctx.fillText('θ₂≈' + refrAngleDeg.toFixed(1) + '°', rx + 8, ry - 4);
+            ctx.fillStyle = '#0f172a'; ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText('n₁sinθ₁=sin' + (sim.incidentAngle || 45).toFixed(0) + '°=' + Math.sin(iaRad).toFixed(4), w - 195, 24);
+            ctx.fillText('n₂sinθ₂=' + (sim.n2 || 1.50).toFixed(2) + '×' + Math.sin(raRad).toFixed(4) + '=' + ((sim.n2 || 1.50) * Math.sin(raRad)).toFixed(4), w - 195, 44);
+        }
+
+        function drawInterferenceSim(ctx, w, h, sim) {
+            const topH = Math.round(h * 0.2);
+            ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, w, topH);
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, topH); ctx.lineTo(w - 20, topH); ctx.stroke();
+            const srcX = Math.round(w * 0.2); const slitX = Math.round(w * 0.5); const screenX = Math.round(w * 0.85);
+            ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(srcX, Math.round(topH / 2), 8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#475569'; ctx.font = '10px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('光源', srcX, topH / 2 + 22);
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(srcX + 8, topH / 2); ctx.lineTo(slitX - 8, topH / 2); ctx.stroke();
+            ctx.fillStyle = '#1e40af'; ctx.fillRect(slitX - 1, topH / 2 - 14, 2, 28);
+            ctx.fillText('双缝 d=' + (sim.slitDistance || 0.50).toFixed(2) + 'mm', slitX, topH / 2 + 22); ctx.textAlign = 'start';
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(slitX, topH / 2 - 14); ctx.lineTo(screenX, topH / 2 - 40); ctx.stroke(); ctx.beginPath(); ctx.moveTo(slitX, topH / 2 + 14); ctx.lineTo(screenX, topH / 2 + 40); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(screenX - 2, topH / 2 - 45, 4, 90);
+            ctx.fillStyle = '#475569'; ctx.font = '10px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('屏幕', screenX, topH / 2 + 52); ctx.textAlign = 'start';
+            ctx.fillText('L=' + (sim.screenDistance || 1.5).toFixed(1) + 'm', screenX - 25, topH - 4);
+            const stripeY0 = topH + 16; const stripeH = h - stripeY0 - 10;
+            const d_m = (sim.slitDistance || 0.50) * 1e-3;
+            const lambda_m = (sim.wavelength || 589) * 1e-9;
+            const L_m = (sim.screenDistance || 1.5);
+            const dx_mm = (L_m * lambda_m / d_m) * 1000;
+            const pixelsPerMm = (w * 0.7) / (dx_mm * 8);
+            const actualPxPerMm = Math.min(pixelsPerMm, 40);
+            const dx_px = dx_mm * actualPxPerMm;
+            const stripeStartX = Math.round(w * 0.15);
+            const stripeEndX = Math.round(w * 0.85);
+            const stripeWidth = stripeEndX - stripeStartX;
+            for (let x = stripeStartX; x <= stripeEndX; x++) {
+                const intensity = Math.pow(Math.cos(Math.PI * (x - stripeStartX) / Math.max(dx_px, 4)), 2);
+                const r = Math.round(255 * (1 - intensity * 0.85));
+                const g = Math.round(255 * (1 - intensity * 0.7));
+                const b = Math.round(255 * (0.4 + intensity * 0.55));
+                ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+                ctx.fillRect(x, stripeY0, 1, stripeH);
+            }
+            ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5;
+            for (let k = 0; k < 10; k++) {
+                const brightX = stripeStartX + k * dx_px;
+                if (brightX < stripeEndX) { ctx.beginPath(); ctx.moveTo(brightX, stripeY0); ctx.lineTo(brightX, stripeY0 + stripeH); ctx.stroke(); }
+            }
+            ctx.fillStyle = '#0f172a'; ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif';
+            ctx.fillText('Δx=Lλ/d≈' + dx_mm.toFixed(3) + 'mm', w - 190, stripeY0 + 18);
+            ctx.fillText('λ=' + (sim.wavelength || 589) + 'nm', w - 190, stripeY0 + 36);
+        }
+
+        function bindExpButtons() {
+            const btnStart = document.getElementById('btnStartExp'); const btnReset = document.getElementById('btnResetExp'); const btnExport = document.getElementById('btnExportData'); const btnRecord = document.getElementById('btnRecordVideo'); const chkTrajectory = document.getElementById('chkShowTrajectory');
+            const newBtnStart = btnStart.cloneNode(true); const newBtnReset = btnReset.cloneNode(true); const newBtnExport = btnExport.cloneNode(true); const newBtnRecord = btnRecord.cloneNode(true);
+            btnStart.parentNode.replaceChild(newBtnStart, btnStart); btnReset.parentNode.replaceChild(newBtnReset, btnReset); btnExport.parentNode.replaceChild(newBtnExport, btnExport); btnRecord.parentNode.replaceChild(newBtnRecord, btnRecord);
+            newBtnStart.addEventListener('click', startExperiment); newBtnReset.addEventListener('click', resetExperiment); newBtnExport.addEventListener('click', exportData); newBtnRecord.addEventListener('click', () => { playClickSound(); alert('录制视频功能：将实验过程导出为MP4格式（模拟演示，实际需后端支持）'); });
+            if (chkTrajectory) chkTrajectory.onchange = () => renderSimCanvas();
+        }
+
+        function startExperiment() {
+            playClickSound();
+            if (!APP.currentExperiment) return;
+            APP.experimentRunning = true;
+            APP.experimentData = [];
+            const sim = APP.simState;
+            sim.running = true;
+            sim.time = 0;
+            if (sim.trailPoints) sim.trailPoints = [];
+            const needsLoop = ['projectile', 'freefall', 'pendulum', 'newton2', 'induction', 'lenzlaw'];
+            const needsInstantData = ['resistivity', 'refraction', 'interference'];
+            if (needsLoop.includes(APP.currentExperiment.id)) {
+                if (!APP.expAnimEnabled) fastForwardSimulation();
+                else runSimulationLoop();
+            } else if (needsInstantData.includes(APP.currentExperiment.id)) {
+                generateInstantExperimentData();
+                APP.experimentRunning = false;
+                sim.running = false;
+                document.getElementById('btnStartExp').textContent = '重新实验';
+                document.getElementById('btnStartExp').disabled = false;
+                updateDataPanels();
+                updateChart();
+                updateConclusion();
+                renderSimCanvas();
+            } else {
+                APP.experimentRunning = false;
+                sim.running = false;
+                document.getElementById('btnStartExp').textContent = '开始实验';
+                document.getElementById('btnStartExp').disabled = false;
+                updateDataPanels();
+                updateChart();
+                updateConclusion();
+            }
+        }
+
+        function generateInstantExperimentData() {
+            const exp = APP.currentExperiment;
+            const sim = APP.simState;
+            APP.experimentData = [];
+            if (exp.id === 'resistivity') {
+                const L = sim.wireLength || 1.0;
+                const d_mm = sim.wireDiameter || 0.5;
+                const S = Math.PI * Math.pow(d_mm * 1e-3 / 2, 2);
+                const rho0 = 1.0e-6;
+                const R_theoretical = rho0 * L / S;
+                const voltages = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+                voltages.forEach((U, i) => {
+                    const I_theoretical = U / R_theoretical;
+                    const I_measured = I_theoretical * (1 + (Math.random() - 0.5) * 0.04);
+                    const R_measured = U / I_measured;
+                    const rho_measured = R_measured * S / L;
+                    APP.experimentData.push({ index: i + 1, U: parseFloat(U.toFixed(1)), I_measured: parseFloat(I_measured.toFixed(4)), I_theoretical: parseFloat(I_theoretical.toFixed(4)), R_measured: parseFloat(R_measured.toFixed(3)), R_theoretical: parseFloat(R_theoretical.toFixed(3)), rho_measured: parseFloat(rho_measured.toExponential(3)), rho_theoretical: '1.00e-6' });
+                });
+            } else if (exp.id === 'refraction') {
+                const n2 = sim.n2 || 1.50;
+                const angles = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70];
+                angles.forEach((ia, i) => {
+                    const iaRad = ia * Math.PI / 180;
+                    const sinRefrTheo = Math.sin(iaRad) / n2;
+                    const raTheo = Math.asin(Math.min(sinRefrTheo, 1)) * 180 / Math.PI;
+                    const raMeasured = raTheo + (Math.random() - 0.5) * 1.2;
+                    APP.experimentData.push({ index: i + 1, theta1: ia, sinTheta1: parseFloat(Math.sin(iaRad).toFixed(4)), theta2_measured: parseFloat(raMeasured.toFixed(2)), theta2_theoretical: parseFloat(raTheo.toFixed(2)), sinTheta2_measured: parseFloat(Math.sin(raMeasured * Math.PI / 180).toFixed(4)), sinTheta2_theoretical: parseFloat(Math.sin(raTheo * Math.PI / 180).toFixed(4)) });
+                });
+            } else if (exp.id === 'interference') {
+                const d_mm = sim.slitDistance || 0.50;
+                const lambda_nm = sim.wavelength || 589;
+                const L_values = [0.5, 0.8, 1.1, 1.4, 1.7, 2.0, 2.3, 2.6, 2.9];
+                L_values.forEach((L, i) => {
+                    const dx_theoretical = (L * lambda_nm * 1e-9) / (d_mm * 1e-3) * 1000;
+                    const dx_measured = dx_theoretical * (1 + (Math.random() - 0.5) * 0.03);
+                    APP.experimentData.push({ index: i + 1, L: parseFloat(L.toFixed(1)), d: d_mm, lambda: lambda_nm, deltaX_measured: parseFloat(dx_measured.toFixed(3)), deltaX_theoretical: parseFloat(dx_theoretical.toFixed(3)) });
+                });
+            }
+        }
+
+        function fastForwardSimulation() {
+            const sim = APP.simState; const exp = APP.currentExperiment; const canvas = document.getElementById('simCanvas'); const w = canvas?.width || 800; const h = canvas?.height || 500; const dt = 0.02; let t = 0; const maxTime = 15;
+            if (exp.id === 'projectile') {
+                const groundY = h - 40; const startX = 60; const startY = groundY - (sim.launchHeight || 280); const v0 = sim.v0; const g = APP.gValue;
+                while (t < maxTime) { const bx = startX + v0 * t * 28; const by = startY + 0.5 * g * t * t * 28; if (by >= groundY || bx >= w - 20 || by < startY - 10) break; sim.trailPoints.push({ x: bx, y: by, t: t }); if (Math.abs(t % 0.08) < dt || APP.experimentData.length === 0) { const theoreticalY = 0.5 * g * t * t; APP.experimentData.push({ t: parseFloat(t.toFixed(3)), x: parseFloat((v0 * t).toFixed(3)), yTheoretical: parseFloat(theoreticalY.toFixed(4)), yMeasured: parseFloat((0.5 * g * t * t * (1 + (Math.random() - 0.5) * 0.04)).toFixed(4)), }); } t += dt; }
+                sim.ballX = v0 * t * 28; sim.ballY = 0.5 * g * t * t * 28;
+            } else if (exp.id === 'freefall') {
+                const groundY = h - 40; const g = APP.gValue;
+                while (t < maxTime) { const byPx = 50 + 0.5 * g * t * t * 28; if (byPx >= groundY - 10) break; sim.trailPoints.push({ x: w / 2, y: byPx, t: t }); if (Math.abs(t % 0.06) < dt || APP.experimentData.length === 0) { const hVal = 0.5 * g * t * t; APP.experimentData.push({ t: parseFloat(t.toFixed(3)), hTheoretical: parseFloat(hVal.toFixed(4)), hMeasured: parseFloat((hVal * (1 + (Math.random() - 0.5) * 0.03)).toFixed(4)), }); } t += dt; }
+                sim.ballY = 0.5 * g * t * t * 28;
+            } else if (exp.id === 'pendulum') {
+                const g = APP.gValue; const L = sim.length / 100; const omega = Math.sqrt(g / L);
+                while (t < 8) { const ang = 0.12 * Math.cos(omega * t); sim.angle = ang; if (Math.abs(t % 0.12) < dt || APP.experimentData.length === 0) { const T = 2 * Math.PI * Math.sqrt(L / g); APP.experimentData.push({ t: parseFloat(t.toFixed(3)), periodTheoretical: parseFloat(T.toFixed(4)), periodMeasured: parseFloat((T * (1 + (Math.random() - 0.5) * 0.02)).toFixed(4)), }); } t += dt; }
+                sim.ballX = (w / 2) + sim.length * Math.sin(sim.angle); sim.ballY = 60 + sim.length * Math.cos(sim.angle);
+            } else if (exp.id === 'newton2') {
+                const a = sim.force / sim.mass;
+                while (t < maxTime) { const x = 0.5 * a * t * t; sim.carX = x * 40; if (sim.carX > w - 160) break; sim.trailPoints.push({ t, x }); if (Math.abs(t % 0.1) < dt || APP.experimentData.length === 0) { APP.experimentData.push({ t: parseFloat(t.toFixed(3)), xTheoretical: parseFloat(x.toFixed(4)), xMeasured: parseFloat((x * (1 + (Math.random() - 0.5) * 0.03)).toFixed(4)), }); } t += dt; }
+            } else if (exp.id === 'induction') {
+                const speed = sim.speed * 30; const startY = -150; const endY = 150; const range = endY - startY; const duration = range / speed;
+                while (t < duration) { const y = startY + speed * t; sim.magnetY = y; const fluxChange = speed * 0.02; sim.current = Math.min(1, Math.abs(fluxChange)) * Math.sign(fluxChange) * (t < duration / 2 ? 1 : -1); sim.trailPoints.push({ t, y, current: sim.current }); if (Math.abs(t % 0.06) < dt || APP.experimentData.length === 0) { APP.experimentData.push({ t: parseFloat(t.toFixed(3)), y: parseFloat(y.toFixed(1)), currentMeasured: parseFloat((sim.current * 100).toFixed(2)), currentTheoretical: parseFloat((sim.current * 100).toFixed(2)), }); } t += dt; }
+                sim.magnetY = endY; sim.current = 0;
+            } else if (exp.id === 'lenzlaw') {
+                const speed = sim.speed * 30; const direction = sim.direction; const startY = direction === 'insert' ? -150 : 150; const endY = direction === 'insert' ? 150 : -150; const range = Math.abs(endY - startY); const duration = range / speed;
+                while (t < duration) { const y = startY + (endY - startY) * (t / duration); sim.magnetY = y; const fluxChange = (endY - startY) * 0.02 / duration; sim.current = Math.min(1, Math.abs(fluxChange)) * Math.sign(fluxChange) * (sim.pole === 'N' ? 1 : -1); sim.trailPoints.push({ t, y, current: sim.current }); if (Math.abs(t % 0.06) < dt || APP.experimentData.length === 0) { APP.experimentData.push({ t: parseFloat(t.toFixed(3)), y: parseFloat(y.toFixed(1)), currentMeasured: parseFloat((sim.current * 100).toFixed(2)), currentTheoretical: parseFloat((sim.current * 100).toFixed(2)), }); } t += dt; }
+                sim.magnetY = endY; sim.current = 0;
+            }
+            APP.experimentRunning = false; sim.running = false;
+            document.getElementById('btnStartExp').textContent = '重新实验'; document.getElementById('btnStartExp').disabled = false;
+            updateDataPanels(); updateChart(); updateConclusion(); renderSimCanvas();
+        }
+
+        function resetExperiment() {
+            playClickSound();
+            APP.experimentRunning = false; APP.experimentData = [];
+            if (APP.animationId) { cancelAnimationFrame(APP.animationId); APP.animationId = null; }
+            if (APP.currentExperiment) initSimState(APP.currentExperiment);
+            document.getElementById('btnStartExp').textContent = '开始实验'; document.getElementById('btnStartExp').disabled = false;
+            document.getElementById('dpCount').textContent = '0'; document.getElementById('dpAvg').textContent = '--'; document.getElementById('dpMax').textContent = '--'; document.getElementById('dpMin').textContent = '--';
+            document.getElementById('expDataTable').querySelector('tbody').innerHTML = '';
+            document.getElementById('expConclusion').innerHTML = '<strong>实验结论：</strong>运行实验后将基于数据生成结论';
+            if (APP.chartInstance) { APP.chartInstance.destroy(); APP.chartInstance = null; }
+            if (APP.currentExperiment) initSimState(APP.currentExperiment);
+            renderSimCanvas();
+        }
+
+        function runSimulationLoop() {
+            if (!APP.experimentRunning || !APP.currentExperiment) { document.getElementById('btnStartExp').textContent = '开始实验'; document.getElementById('btnStartExp').disabled = false; return; }
+            const sim = APP.simState; const exp = APP.currentExperiment; const dt = sim.dt; sim.time += dt;
+            const canvas = document.getElementById('simCanvas'); const w = canvas?.width || 800; const h = canvas?.height || 500;
+            if (exp.id === 'projectile') {
+                const groundY = h - 40; const startX = 60; const startY = groundY - (sim.launchHeight || 280); const v0 = sim.v0; const g = APP.gValue; const t = sim.time;
+                sim.ballX = v0 * t * 28; sim.ballY = 0.5 * g * t * t * 28; const bx = startX + sim.ballX; const by = startY + sim.ballY;
+                if (by < groundY && bx < w - 20 && sim.ballY >= -10) { sim.trailPoints.push({ x: bx, y: by, t: t }); if (Math.abs(t % 0.1) < dt || sim.trailPoints.length === 1) { const theoreticalY = 0.5 * g * t * t; const measuredX = v0 * t; APP.experimentData.push({ t: parseFloat(t.toFixed(3)), x: parseFloat(measuredX.toFixed(3)), yTheoretical: parseFloat(theoreticalY.toFixed(4)), yMeasured: parseFloat((0.5 * g * t * t * (1 + (Math.random() - 0.5) * 0.04)).toFixed(4)), }); } } else { APP.experimentRunning = false; sim.running = false; document.getElementById('btnStartExp').textContent = '重新实验'; document.getElementById('btnStartExp').disabled = false; updateDataPanels(); updateChart(); updateConclusion(); renderSimCanvas(); return; }
+            } else if (exp.id === 'freefall') {
+                const groundY = h - 40; const g = APP.gValue; const t = sim.time; sim.ballY = 0.5 * g * t * t * 28; const byPx = 50 + sim.ballY;
+                if (byPx < groundY - 10 && sim.ballY >= -5) { sim.trailPoints.push({ x: w / 2, y: byPx, t: t }); if (Math.abs(t % 0.08) < dt || sim.trailPoints.length === 1) { const hVal = 0.5 * g * t * t; APP.experimentData.push({ t: parseFloat(t.toFixed(3)), hTheoretical: parseFloat(hVal.toFixed(4)), hMeasured: parseFloat((hVal * (1 + (Math.random() - 0.5) * 0.03)).toFixed(4)), }); } } else { APP.experimentRunning = false; sim.running = false; document.getElementById('btnStartExp').textContent = '重新实验'; document.getElementById('btnStartExp').disabled = false; updateDataPanels(); updateChart(); updateConclusion(); renderSimCanvas(); return; }
+            } else if (exp.id === 'pendulum') {
+                const g = APP.gValue; const L = sim.length / 100; const omega = Math.sqrt(g / L); sim.angle = (sim.angleDeg || 6.87) * Math.PI / 180 * Math.cos(omega * sim.time);
+                sim.ballX = (w / 2) + sim.length * Math.sin(sim.angle); sim.ballY = 60 + sim.length * Math.cos(sim.angle);
+                if (Math.abs(sim.time % 0.15) < dt || APP.experimentData.length === 0) { const T = 2 * Math.PI * Math.sqrt(L / g); APP.experimentData.push({ t: parseFloat(sim.time.toFixed(3)), periodTheoretical: parseFloat(T.toFixed(4)), periodMeasured: parseFloat((T * (1 + (Math.random() - 0.5) * 0.02)).toFixed(4)), }); }
+                if (sim.time > 8) { APP.experimentRunning = false; sim.running = false; document.getElementById('btnStartExp').textContent = '重新实验'; document.getElementById('btnStartExp').disabled = false; updateDataPanels(); updateChart(); updateConclusion(); }
+            } else if (exp.id === 'newton2') {
+                const a = sim.force / sim.mass; const x = 0.5 * a * sim.time * sim.time; sim.carX = x * 40;
+                if (sim.carX > w - 160) { APP.experimentRunning = false; sim.running = false; document.getElementById('btnStartExp').textContent = '重新实验'; document.getElementById('btnStartExp').disabled = false; updateDataPanels(); updateChart(); updateConclusion(); renderSimCanvas(); return; }
+                sim.trailPoints.push({ t: sim.time, x }); if (Math.abs(sim.time % 0.1) < dt || APP.experimentData.length === 0) { APP.experimentData.push({ t: parseFloat(sim.time.toFixed(3)), xTheoretical: parseFloat(x.toFixed(4)), xMeasured: parseFloat((x * (1 + (Math.random() - 0.5) * 0.03)).toFixed(4)), }); }
+            } else if (exp.id === 'induction') {
+                const speed = sim.speed * 30; const startY = -150; const endY = 150; const range = endY - startY; const duration = range / speed; const t = sim.time;
+                if (t > duration) { sim.magnetY = endY; sim.current = 0; APP.experimentRunning = false; sim.running = false; document.getElementById('btnStartExp').textContent = '重新实验'; document.getElementById('btnStartExp').disabled = false; updateDataPanels(); updateChart(); updateConclusion(); renderSimCanvas(); return; }
+                const y = startY + speed * t; sim.magnetY = y; const fluxChange = speed * 0.02; sim.current = Math.min(1, Math.abs(fluxChange)) * Math.sign(fluxChange) * (t < duration / 2 ? 1 : -1); sim.trailPoints.push({ t, y, current: sim.current }); if (Math.abs(t % 0.06) < dt || APP.experimentData.length === 0) { APP.experimentData.push({ t: parseFloat(t.toFixed(3)), y: parseFloat(y.toFixed(1)), currentMeasured: parseFloat((sim.current * 100).toFixed(2)), currentTheoretical: parseFloat((sim.current * 100).toFixed(2)), }); }
+            } else if (exp.id === 'lenzlaw') {
+                const speed = sim.speed * 30; const direction = sim.direction; const startY = direction === 'insert' ? -150 : 150; const endY = direction === 'insert' ? 150 : -150; const range = Math.abs(endY - startY); const duration = range / speed; const t = sim.time;
+                if (t > duration) { sim.magnetY = endY; sim.current = 0; APP.experimentRunning = false; sim.running = false; document.getElementById('btnStartExp').textContent = '重新实验'; document.getElementById('btnStartExp').disabled = false; updateDataPanels(); updateChart(); updateConclusion(); renderSimCanvas(); return; }
+                const y = startY + (endY - startY) * (t / duration); sim.magnetY = y; const fluxChange = (endY - startY) * 0.02 / duration; sim.current = Math.min(1, Math.abs(fluxChange)) * Math.sign(fluxChange) * (sim.pole === 'N' ? 1 : -1); sim.trailPoints.push({ t, y, current: sim.current }); if (Math.abs(t % 0.06) < dt || APP.experimentData.length === 0) { APP.experimentData.push({ t: parseFloat(t.toFixed(3)), y: parseFloat(y.toFixed(1)), currentMeasured: parseFloat((sim.current * 100).toFixed(2)), currentTheoretical: parseFloat((sim.current * 100).toFixed(2)), }); }
+            }
+            updateDataPanels(); if (APP.experimentData.length % 3 === 0) updateChart();
+            renderSimCanvas(); APP.animationId = requestAnimationFrame(runSimulationLoop);
+        }
+
+        function updateDataPanels() {
+            const data = APP.experimentData; document.getElementById('dpCount').textContent = data.length;
+            if (data.length === 0) { document.getElementById('dpAvg').textContent = '--'; document.getElementById('dpMax').textContent = '--'; document.getElementById('dpMin').textContent = '--'; return; }
+            const exp = APP.currentExperiment; let values;
+            if (exp.id === 'projectile') values = data.map(d => d.yMeasured);
+            else if (exp.id === 'freefall') values = data.map(d => d.hMeasured);
+            else if (exp.id === 'pendulum') values = data.map(d => d.periodMeasured);
+            else if (exp.id === 'newton2') values = data.map(d => d.xMeasured);
+            else if (exp.id === 'induction' || exp.id === 'lenzlaw') values = data.map(d => d.currentMeasured);
+            else if (exp.id === 'resistivity') values = data.map(d => d.R_measured);
+            else if (exp.id === 'refraction') values = data.map(d => d.theta2_measured);
+            else if (exp.id === 'interference') values = data.map(d => d.deltaX_measured);
+            else values = [0];
+            const avg = values.reduce((a, b) => a + b, 0) / values.length;
+            const max = Math.max(...values); const min = Math.min(...values);
+            document.getElementById('dpAvg').textContent = avg.toFixed(4); document.getElementById('dpMax').textContent = max.toFixed(4); document.getElementById('dpMin').textContent = min.toFixed(4);
+            const tbody = document.getElementById('expDataTable').querySelector('tbody');
+            const lastFew = data.slice(-10);
+            tbody.innerHTML = lastFew.map((d, i) => {
+                const idx = data.length - lastFew.length + i + 1; let xVal, mVal, tVal;
+                if (exp.id === 'projectile') { xVal = d.x.toFixed(3) + 'm'; mVal = d.yMeasured.toFixed(4); tVal = d.yTheoretical.toFixed(4); }
+                else if (exp.id === 'freefall') { xVal = d.t.toFixed(3) + 's'; mVal = d.hMeasured.toFixed(4); tVal = d.hTheoretical.toFixed(4); }
+                else if (exp.id === 'pendulum') { xVal = d.t.toFixed(3) + 's'; mVal = d.periodMeasured.toFixed(4); tVal = d.periodTheoretical.toFixed(4); }
+                else if (exp.id === 'newton2') { xVal = d.t.toFixed(3) + 's'; mVal = d.xMeasured.toFixed(4); tVal = d.xTheoretical.toFixed(4); }
+                else if (exp.id === 'induction' || exp.id === 'lenzlaw') { xVal = d.t.toFixed(3) + 's'; mVal = d.currentMeasured.toFixed(2); tVal = d.currentTheoretical.toFixed(2); }
+                else if (exp.id === 'resistivity') { xVal = d.U.toFixed(1) + 'V'; mVal = d.R_measured.toFixed(3) + 'Ω'; tVal = d.R_theoretical.toFixed(3) + 'Ω'; }
+                else if (exp.id === 'refraction') { xVal = d.theta1.toFixed(0) + '°'; mVal = d.theta2_measured.toFixed(2) + '°'; tVal = d.theta2_theoretical.toFixed(2) + '°'; }
+                else if (exp.id === 'interference') { xVal = 'L=' + d.L.toFixed(1) + 'm'; mVal = d.deltaX_measured.toFixed(3) + 'mm'; tVal = d.deltaX_theoretical.toFixed(3) + 'mm'; }
+                else { xVal = ''; mVal = ''; tVal = ''; }
+                const err = mVal && tVal ? Math.abs(parseFloat(mVal) - parseFloat(tVal)).toFixed(4) : '';
+                return `<tr><td>${idx}</td><td>${xVal}</td><td>${mVal}</td><td>${tVal}</td><td>${err}</td></tr>`;
+            }).join('');
+        }
+
+        function updateChart() {
+            const data = APP.experimentData; if (data.length < 2) return;
+            const exp = APP.currentExperiment; const canvas = document.getElementById('expChart'); const ctx = canvas.getContext('2d'); if (APP.chartInstance) APP.chartInstance.destroy();
+            let labels, measuredData, theoryData, xLabel, yLabel;
+            if (exp.id === 'projectile') { labels = data.map(d => d.x.toFixed(2)); measuredData = data.map(d => d.yMeasured); theoryData = data.map(d => d.yTheoretical); xLabel = '水平位移 x (m)'; yLabel = '竖直位移 y (m)'; }
+            else if (exp.id === 'freefall') { labels = data.map(d => d.t.toFixed(2)); measuredData = data.map(d => d.hMeasured); theoryData = data.map(d => d.hTheoretical); xLabel = '时间 t (s)'; yLabel = '下落高度 h (m)'; }
+            else if (exp.id === 'pendulum') { labels = data.map(d => d.t.toFixed(2)); measuredData = data.map(d => d.periodMeasured); theoryData = data.map(d => d.periodTheoretical); xLabel = '时间 t (s)'; yLabel = '周期 T (s)'; }
+            else if (exp.id === 'newton2') { labels = data.map(d => d.t.toFixed(2)); measuredData = data.map(d => d.xMeasured); theoryData = data.map(d => d.xTheoretical); xLabel = '时间 t (s)'; yLabel = '位移 x (m)'; }
+            else if (exp.id === 'induction' || exp.id === 'lenzlaw') { labels = data.map(d => d.t.toFixed(2)); measuredData = data.map(d => d.currentMeasured); theoryData = data.map(d => d.currentTheoretical); xLabel = '时间 t (s)'; yLabel = '感应电流 (mA)'; }
+            else if (exp.id === 'resistivity') { labels = data.map(d => d.U.toFixed(1)); measuredData = data.map(d => d.I_measured); theoryData = data.map(d => d.I_theoretical); xLabel = '电压 U (V)'; yLabel = '电流 I (A)'; }
+            else if (exp.id === 'refraction') { labels = data.map(d => d.sinTheta1.toFixed(3)); measuredData = data.map(d => d.sinTheta2_measured); theoryData = data.map(d => d.sinTheta2_theoretical); xLabel = 'sinθ₁'; yLabel = 'sinθ₂'; }
+            else if (exp.id === 'interference') { labels = data.map(d => d.L.toFixed(1)); measuredData = data.map(d => d.deltaX_measured); theoryData = data.map(d => d.deltaX_theoretical); xLabel = '屏幕距离 L (m)'; yLabel = '条纹间距 Δx (mm)'; }
+            else { labels = []; measuredData = []; theoryData = []; xLabel = ''; yLabel = ''; }
+            APP.chartInstance = new Chart(ctx, { type: 'scatter', data: { datasets: [{ label: '理论值曲线', data: labels.map((l, i) => ({ x: parseFloat(l), y: theoryData[i] })), borderColor: '#3b82f6', backgroundColor: 'transparent', borderWidth: 2, borderDash: [6, 4], pointRadius: 0, showLine: true, tension: 0.3, }, { label: '测量值散点', data: labels.map((l, i) => ({ x: parseFloat(l), y: measuredData[i] })), borderColor: '#ef4444', backgroundColor: '#ef4444', pointRadius: 5, pointHoverRadius: 7, showLine: false, }, ], }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { boxWidth: 20, font: { size: 11 } } }, }, scales: { x: { title: { display: true, text: xLabel, font: { size: 11 } }, ticks: { font: { size: 10 } } }, y: { title: { display: true, text: yLabel, font: { size: 11 } }, ticks: { font: { size: 10 } } }, }, }, });
+        }
+
+        function updateConclusion() {
+            const data = APP.experimentData; const exp = APP.currentExperiment; if (data.length < 3) return;
+            let conclusionText = '基于本次实验数据：';
+            if (exp.id === 'projectile') { const avgError = data.reduce((s, d) => s + Math.abs(d.yMeasured - d.yTheoretical), 0) / data.length; conclusionText += `平抛运动竖直位移与理论值平均误差约${(avgError*100).toFixed(2)}%，验证了平抛运动可分解为水平匀速直线运动和竖直自由落体运动，符合教材规律。`; }
+            else if (exp.id === 'freefall') { const avgError = data.reduce((s, d) => s + Math.abs(d.hMeasured - d.hTheoretical), 0) / data.length; conclusionText += `自由落体高度与½gt²理论值平均误差约${(avgError*100).toFixed(2)}%，验证了自由落体运动规律h=½gt²，重力加速度g≈${APP.gValue.toFixed(1)}m/s²。`; }
+            else if (exp.id === 'pendulum') { conclusionText += `单摆周期测量值与理论值吻合良好，验证了单摆周期公式T=2π√(L/g)，g≈${APP.gValue.toFixed(1)}m/s²。`; }
+            else if (exp.id === 'newton2') { const a = APP.simState.force / APP.simState.mass; conclusionText += `小车加速度理论值a=${a.toFixed(2)}m/s²，位移-时间数据与匀加速规律x=½at²基本一致，验证了牛顿第二定律F=ma。`; }
+            else if (exp.id === 'induction') { conclusionText += `磁铁穿过线圈过程中产生感应电流，磁通量变化率越大电流越强，验证了电磁感应现象。`; }
+            else if (exp.id === 'lenzlaw') { conclusionText += `根据磁极和运动方向，感应电流方向符合楞次定律"增反减同"，验证了感应电流的磁场总是阻碍引起感应电流的磁通量的变化。`; }
+            else if (exp.id === 'resistivity') { const avgRho = data.reduce((s, d) => s + d.R_measured, 0) / data.length; const S = Math.PI * Math.pow((APP.simState.wireDiameter || 0.5) * 1e-3 / 2, 2); const rho_avg = avgRho * S / (APP.simState.wireLength || 1.0); conclusionText += `多组U-I数据经线性拟合，测得金属丝平均电阻R≈${avgRho.toFixed(2)}Ω，计算得电阻率ρ≈${rho_avg.toExponential(2)} Ω·m，与镍铬合金标准值1.0×10⁻⁶ Ω·m接近，验证了电阻定律R=ρL/S。`; }
+            else if (exp.id === 'refraction') { conclusionText += `多组入射角与折射角数据验证了斯涅尔定律n₁sinθ₁=n₂sinθ₂，sinθ₁-sinθ₂关系呈良好线性，测得介质折射率n₂≈${(APP.simState.n2||1.50).toFixed(2)}。`; }
+            else if (exp.id === 'interference') { conclusionText += `条纹间距Δx与屏幕距离L呈良好线性关系，验证了双缝干涉公式Δx=Lλ/d，测得光波波长λ≈${(APP.simState.wavelength||589)}nm，为可见光范围。`; }
+            else { conclusionText += '实验数据与理论规律一致，验证了对应物理定律的正确性。'; }
+            document.getElementById('expConclusion').innerHTML = '<strong>实验结论：</strong>' + conclusionText;
+        }
+
+        function updateExpTips(exp) { document.getElementById('expTips').innerHTML = `<strong>操作提示：</strong><br>1. 调节实验参数滑块；2. 点击「开始实验」进行数据采集；3. 查看实时数据与图表；4. 导出数据保存结果<br><span style="font-size:11px;color:#64748b;">当前实验：${exp.name}</span>`; }
+
+        function exportData() {
+            playClickSound(); const data = APP.experimentData; if (data.length === 0) { alert('暂无实验数据可导出，请先运行实验。'); return; }
+            const exp = APP.currentExperiment; let csv = '序号';
+            if (exp.id === 'projectile') csv += ',时间(s),水平位移x(m),竖直位移测量值(m),竖直位移理论值(m),误差(m)\n';
+            else if (exp.id === 'freefall') csv += ',时间(s),下落高度测量值(m),下落高度理论值(m),误差(m)\n';
+            else if (exp.id === 'pendulum') csv += ',时间(s),周期测量值(s),周期理论值(s),误差(s)\n';
+            else if (exp.id === 'newton2') csv += ',时间(s),位移测量值(m),位移理论值(m),误差(m)\n';
+            else if (exp.id === 'induction' || exp.id === 'lenzlaw') csv += ',时间(s),感应电流测量值(mA),感应电流理论值(mA),误差(mA)\n';
+            else if (exp.id === 'resistivity') csv += ',电压U(V),电流测量值(A),电流理论值(A),电阻测量值(Ω),电阻理论值(Ω),电阻率测量值(Ω·m)\n';
+            else if (exp.id === 'refraction') csv += ',入射角θ₁(°),sinθ₁,折射角测量值(°),折射角理论值(°),sinθ₂测量值,sinθ₂理论值\n';
+            else if (exp.id === 'interference') csv += ',屏幕距离L(m),双缝间距d(mm),波长λ(nm),Δx测量值(mm),Δx理论值(mm)\n';
+            else csv += '\n';
+            data.forEach((d, i) => {
+                if (exp.id === 'projectile') csv += `${i+1},${d.t},${d.x},${d.yMeasured},${d.yTheoretical},${Math.abs(d.yMeasured-d.yTheoretical).toFixed(4)}\n`;
+                else if (exp.id === 'freefall') csv += `${i+1},${d.t},${d.hMeasured},${d.hTheoretical},${Math.abs(d.hMeasured-d.hTheoretical).toFixed(4)}\n`;
+                else if (exp.id === 'pendulum') csv += `${i+1},${d.t},${d.periodMeasured},${d.periodTheoretical},${Math.abs(d.periodMeasured-d.periodTheoretical).toFixed(4)}\n`;
+                else if (exp.id === 'newton2') csv += `${i+1},${d.t},${d.xMeasured},${d.xTheoretical},${Math.abs(d.xMeasured-d.xTheoretical).toFixed(4)}\n`;
+                else if (exp.id === 'induction' || exp.id === 'lenzlaw') csv += `${i+1},${d.t},${d.currentMeasured},${d.currentTheoretical},${Math.abs(d.currentMeasured-d.currentTheoretical).toFixed(4)}\n`;
+                else if (exp.id === 'resistivity') csv += `${i+1},${d.U},${d.I_measured},${d.I_theoretical},${d.R_measured},${d.R_theoretical},${d.rho_measured}\n`;
+                else if (exp.id === 'refraction') csv += `${i+1},${d.theta1},${d.sinTheta1},${d.theta2_measured},${d.theta2_theoretical},${d.sinTheta2_measured},${d.sinTheta2_theoretical}\n`;
+                else if (exp.id === 'interference') csv += `${i+1},${d.L},${d.d},${d.lambda},${d.deltaX_measured},${d.deltaX_theoretical}\n`;
+            });
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `${exp.id}_实验数据_${new Date().toISOString().slice(0,10)}.csv`; link.click(); URL.revokeObjectURL(url);
+        }
+
+        function toggleSwitch(el) { playClickSound(); el.classList.toggle('on'); const id = el.id; const isOn = el.classList.contains('on'); if (id === 'toggleSound') APP.soundEnabled = isOn; if (id === 'togglePageAnim') APP.pageAnimEnabled = isOn; if (id === 'toggleExpAnim') APP.expAnimEnabled = isOn; if (id === 'toggleGrid') { APP.showGrid = isOn; if (APP.currentExperiment && !APP.experimentRunning) renderSimCanvas(); } }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('themeRadios')?.addEventListener('click', function(e) { if (e.target.classList.contains('radio-option')) { playClickSound(); this.querySelectorAll('.radio-option').forEach(r => r.classList.remove('selected')); e.target.classList.add('selected'); const val = e.target.getAttribute('data-val'); APP.theme = val; document.body.classList.remove('dark-mode'); document.body.style.filter = ''; if (val === 'dark') document.body.classList.add('dark-mode'); else if (val === 'eye-care') document.body.style.filter = 'sepia(0.15) hue-rotate(-10deg)'; if (APP.currentExperiment && !APP.experimentRunning) renderSimCanvas(); } });
+            document.getElementById('fontSizeRadios')?.addEventListener('click', function(e) { if (e.target.classList.contains('radio-option')) { playClickSound(); this.querySelectorAll('.radio-option').forEach(r => r.classList.remove('selected')); e.target.classList.add('selected'); const val = e.target.getAttribute('data-val'); APP.fontSize = val; const sizes = { small: '14px', medium: '16px', large: '18px' }; document.body.style.fontSize = sizes[val] || '16px'; } });
+            document.getElementById('gDefaultRadios')?.addEventListener('click', function(e) { if (e.target.classList.contains('radio-option')) { playClickSound(); this.querySelectorAll('.radio-option').forEach(r => r.classList.remove('selected')); e.target.classList.add('selected'); const val = parseFloat(e.target.getAttribute('data-val')); APP.defaultG = val; APP.gValue = APP.defaultG; updateGButton(); if (APP.currentExperiment && !APP.experimentRunning) renderSimCanvas(); } });
+            document.getElementById('toggleGrid')?.classList.add('on');
+        });
+
+        function showResetModal() { playClickSound(); document.getElementById('resetModal').classList.remove('hidden'); }
+        function hideResetModal() { playClickSound(); document.getElementById('resetModal').classList.add('hidden'); }
+        function confirmReset() {
+            playClickSound(); APP.soundEnabled = true; APP.pageAnimEnabled = true; APP.expAnimEnabled = true; APP.showGrid = true; APP.theme = 'light'; APP.fontSize = 'medium'; APP.gValue = 9.8; APP.defaultG = 9.8; APP.userParams = {};
+            document.body.classList.remove('dark-mode'); document.body.style.filter = ''; document.body.style.fontSize = '16px';
+            document.getElementById('toggleSound').classList.add('on'); document.getElementById('togglePageAnim').classList.add('on'); document.getElementById('toggleExpAnim').classList.add('on'); document.getElementById('toggleGrid').classList.add('on');
+            document.querySelectorAll('#themeRadios .radio-option').forEach(r => { r.classList.remove('selected'); if (r.getAttribute('data-val') === 'light') r.classList.add('selected'); });
+            document.querySelectorAll('#fontSizeRadios .radio-option').forEach(r => { r.classList.remove('selected'); if (r.getAttribute('data-val') === 'medium') r.classList.add('selected'); });
+            document.querySelectorAll('#gDefaultRadios .radio-option').forEach(r => { r.classList.remove('selected'); if (parseFloat(r.getAttribute('data-val')) === 9.8) r.classList.add('selected'); });
+            updateGButton(); hideResetModal(); if (APP.currentExperiment) resetExperiment(); else if (APP.currentPage === 'settings') syncSettingsUI();
+        }
+
+        window.addEventListener('resize', () => { if (APP.currentExperiment) renderSimCanvas(); });
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && APP.currentExperiment) closeExperiment(); if (e.key === 'g' && e.ctrlKey && APP.currentExperiment) { e.preventDefault(); toggleGValue(); } });
+
+        function init() { renderMechanicsExperiments(); renderElectricityExperiments(); renderOpticsExperiments(); updateGButton(); console.log('🚀 高中物理实验室 虚拟仿真平台已就绪'); }
+        init();
+    </script>
+</body>
+</html>
